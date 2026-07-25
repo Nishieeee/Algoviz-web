@@ -3,6 +3,10 @@
 import React from 'react';
 import { useSettings } from '@/context/SettingsContext';
 import { ThemeVariant } from '@/types/settings';
+import { Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { Palette, Zap, RotateCcw, Check } from 'lucide-react';
 
 const IDE_THEMES: {
   id: ThemeVariant;
@@ -72,8 +76,9 @@ export default function SettingsPage() {
     <div className="space-y-6 max-w-5xl mx-auto font-mono text-xs">
       {/* Header */}
       <div className="space-y-1">
-        <h1 className="text-xl md:text-2xl font-extrabold text-[var(--text-primary)] tracking-tight font-sans">
-          IDE Preferences & Environment
+        <h1 className="text-xl md:text-2xl font-extrabold text-[var(--text-primary)] tracking-tight font-sans flex items-center gap-2">
+          <Palette className="w-6 h-6 text-[var(--primary-brand)]" />
+          <span>IDE Preferences & Environment</span>
         </h1>
         <p className="text-xs text-[var(--text-secondary)]">
           Configure visualizer editor themes, step animation intervals, and offline storage settings.
@@ -85,9 +90,9 @@ export default function SettingsPage() {
         <div className="flex items-center justify-between">
           <h2 className="text-sm font-bold text-[var(--text-primary)] font-sans flex items-center gap-2">
             <span>Editor Color Schemes</span>
-            <span className="text-[10px] px-2 py-0.5 rounded bg-[var(--bg-panel-header)] border border-[var(--border-color)] text-[var(--syntax-keyword)] capitalize">
+            <Badge variant="keyword" className="capitalize">
               Active: {settings.activeVariant}
-            </span>
+            </Badge>
           </h2>
         </div>
 
@@ -95,83 +100,89 @@ export default function SettingsPage() {
           {IDE_THEMES.map((theme) => {
             const isSelected = settings.activeVariant === theme.id;
             return (
-              <button
+              <Card
                 key={theme.id}
                 onClick={() => setTheme(theme.id)}
-                className={`p-3.5 rounded ide-panel border text-left transition-all cursor-pointer space-y-3 ${
-                  isSelected
-                    ? 'border-[var(--primary-brand)] ring-1 ring-[var(--primary-brand)] bg-[var(--bg-panel-header)]'
-                    : 'border-[var(--border-color)] hover:border-[var(--text-muted)]'
+                className={`cursor-pointer transition-all ${
+                  isSelected ? 'border-[var(--primary-brand)] ring-1 ring-[var(--primary-brand)] bg-[var(--bg-panel-header)]' : 'hover:border-[var(--text-muted)]'
                 }`}
               >
-                <div className="flex items-center justify-between">
-                  <span className="font-bold text-xs text-[var(--text-primary)] font-sans">{theme.name}</span>
-                  <span className="text-[9px] px-1.5 py-0.5 rounded bg-[var(--bg-main)] border border-[var(--border-color)] text-[var(--text-muted)]">
-                    {theme.badge}
-                  </span>
-                </div>
-
-                <p className="text-[11px] text-[var(--text-secondary)] leading-relaxed font-sans">{theme.description}</p>
-
-                {/* Swatch Preview Row */}
-                <div className="p-2 rounded bg-[var(--bg-editor)] border border-[var(--border-color)] flex items-center justify-between">
-                  <div className="flex items-center gap-1.5">
-                    <div className="w-4 h-4 rounded" style={{ backgroundColor: theme.colors.bg }} />
-                    <div className="w-4 h-4 rounded" style={{ backgroundColor: theme.colors.surface }} />
-                    <div className="w-4 h-4 rounded" style={{ backgroundColor: theme.colors.primary }} />
-                    <div className="w-4 h-4 rounded" style={{ backgroundColor: theme.colors.accent }} />
+                <CardHeader>
+                  <div className="flex items-center justify-between">
+                    <CardTitle>{theme.name}</CardTitle>
+                    <Badge variant="outline">{theme.badge}</Badge>
                   </div>
-                  <span
-                    className="text-[9px] font-bold px-1.5 py-0.5 rounded text-white"
-                    style={{ backgroundColor: theme.colors.primary }}
-                  >
-                    SELECT
-                  </span>
-                </div>
-              </button>
+                  <CardDescription>{theme.description}</CardDescription>
+                </CardHeader>
+
+                <CardContent>
+                  <div className="p-2 rounded bg-[var(--bg-editor)] border border-[var(--border-color)] flex items-center justify-between">
+                    <div className="flex items-center gap-1.5">
+                      <div className="w-4 h-4 rounded shadow-inner" style={{ backgroundColor: theme.colors.bg }} />
+                      <div className="w-4 h-4 rounded shadow-inner" style={{ backgroundColor: theme.colors.surface }} />
+                      <div className="w-4 h-4 rounded shadow-inner" style={{ backgroundColor: theme.colors.primary }} />
+                      <div className="w-4 h-4 rounded shadow-inner" style={{ backgroundColor: theme.colors.accent }} />
+                    </div>
+
+                    <Button
+                      variant={isSelected ? 'default' : 'secondary'}
+                      size="sm"
+                      className="h-6 px-2 text-[10px] gap-1"
+                    >
+                      {isSelected && <Check className="w-3 h-3" />}
+                      <span>{isSelected ? 'ACTIVE' : 'SELECT'}</span>
+                    </Button>
+                  </div>
+                </CardContent>
+              </Card>
             );
           })}
         </div>
       </section>
 
       {/* Playback Speed */}
-      <section className="p-4 rounded ide-panel border border-[var(--border-color)] space-y-3">
-        <h2 className="text-sm font-bold text-[var(--text-primary)] font-sans">
-          Debugger Stepping Speed Multiplier
-        </h2>
-        <p className="text-[11px] text-[var(--text-secondary)] font-sans">
-          Adjust step execution interval when running automated playback.
-        </p>
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            <Zap className="w-4 h-4 text-[var(--primary-brand)]" />
+            <span>Debugger Stepping Speed Multiplier</span>
+          </CardTitle>
+          <CardDescription>
+            Adjust step execution interval when running automated playback.
+          </CardDescription>
+        </CardHeader>
 
-        <div className="flex flex-wrap items-center gap-2">
-          {SPEED_OPTIONS.map((speed) => {
-            const isSelected = settings.playbackSpeed === speed;
-            return (
-              <button
-                key={speed}
-                onClick={() => setSpeed(speed)}
-                className={`px-4 py-2 rounded font-bold text-xs transition-colors cursor-pointer ${
-                  isSelected
-                    ? 'bg-[var(--primary-brand)] text-white'
-                    : 'bg-[var(--bg-main)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] border border-[var(--border-color)]'
-                }`}
-              >
-                {speed}x {speed === 0.5 ? '(Slow)' : speed === 1.0 ? '(Normal)' : speed === 2.0 ? '(Turbo)' : ''}
-              </button>
-            );
-          })}
-        </div>
-      </section>
+        <CardContent>
+          <div className="flex flex-wrap items-center gap-2">
+            {SPEED_OPTIONS.map((speed) => {
+              const isSelected = settings.playbackSpeed === speed;
+              return (
+                <Button
+                  key={speed}
+                  variant={isSelected ? 'default' : 'outline'}
+                  size="sm"
+                  onClick={() => setSpeed(speed)}
+                >
+                  {speed}x {speed === 0.5 ? '(Slow)' : speed === 1.0 ? '(Normal)' : speed === 2.0 ? '(Turbo)' : ''}
+                </Button>
+              );
+            })}
+          </div>
+        </CardContent>
+      </Card>
 
       {/* Footer Reset */}
       <div className="flex items-center justify-between pt-3 border-t border-[var(--border-color)] text-[11px]">
         <span className="text-[var(--text-muted)]">Preferences synced to client `localStorage`</span>
-        <button
+        <Button
+          variant="destructive"
+          size="sm"
           onClick={resetSettings}
-          className="text-rose-400 hover:text-rose-300 font-bold underline cursor-pointer"
+          className="gap-1 bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/30"
         >
-          Reset to Defaults
-        </button>
+          <RotateCcw className="w-3.5 h-3.5" />
+          <span>Reset Defaults</span>
+        </Button>
       </div>
     </div>
   );

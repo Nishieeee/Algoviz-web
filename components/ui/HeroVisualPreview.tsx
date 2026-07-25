@@ -1,7 +1,8 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { Badge } from './Badge';
+import { Badge } from './badge';
+
 
 interface FrameState {
   line: number;
@@ -101,9 +102,10 @@ export function HeroVisualPreview() {
         </div>
 
         <div className="flex items-center gap-2">
-          <Badge variant="primary" pulse={isPlaying} size="sm">
+          <Badge variant="success">
             {isPlaying ? 'LIVE SIMULATION' : 'PAUSED'}
           </Badge>
+
 
           <button
             onClick={() => setIsPlaying(!isPlaying)}

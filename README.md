@@ -1,36 +1,64 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# WMSU Algoviz — C++ Code & Memory Visualizer Studio
 
-## Getting Started
+**WMSU Algoviz** is a 100% offline frontend code execution and memory state visualizer built for **1st and 2nd-year Computer Science students** at Western Mindanao State University (WMSU).
 
-First, run the development server:
+Instead of generic template designs, the application features an authentic **C++ IDE & Debugger Workbench Architecture** (inspired by CLion, VS Code, and Neovim).
 
+---
+
+## 🛠️ Tech Stack & Key Features
+
+- **Framework**: Next.js 16 (App Router) + React 19 + TypeScript.
+- **Styling**: Tailwind CSS v4 + 3-Layer IDE CSS Design Token Architecture.
+- **Data & Persistence**: 100% Offline via local static JSON datasets (`public/data/topics/*.json`) and client-side `localStorage` preference synchronization.
+- **Visualizer Engine**: Playback state machine with line-by-line debugger stepping, RAM address offsets (`0x7FFE00`), and variable watch registers.
+
+---
+
+## 🎨 Design Architecture & Color Palettes
+
+### Design Principles:
+- **IDE & Debugger Workbench Metaphor**: Styled after C++ development environments (CLion, VS Code, Neovim) used in CS laboratory coursework.
+- **Strict Semantic Color System**: Amber (`#F59E0B`) for reading/comparing, Crimson (`#EF4444`) for writing/swapping, Sage Green (`#10B981`) for sorted/locked memory, Electric Cyan (`#38BDF8`) for active line focus.
+
+### Exact Theme Color Palettes:
+1. **WMSU CS Studio (`wmsu`)**: BG `#0B1120`, Surface `#1E293B`, Primary `#059669`, Accent `#10B981`
+2. **JetBrains Darcula (`jetbrains`)**: BG `#1E1F22`, Surface `#2B2D30`, Primary `#3574F0`, Accent `#56A8F5`
+3. **Neovim TokyoNight (`tokyonight`)**: BG `#1A1B26`, Surface `#24283B`, Primary `#7AA2F7`, Accent `#BB9AF7`
+4. **Cyberpunk Synth (`cyberpunk`)**: BG `#0D051B`, Surface `#1F0D3D`, Primary `#FF007F`, Accent `#00F0FF`
+5. **Dracula Suite (`dracula`)**: BG `#1E1F29`, Surface `#282A36`, Primary `#FF79C6`, Accent `#BD93F9`
+6. **Solarized Cyber (`emerald`)**: BG `#041E26`, Surface `#0A2D37`, Primary `#2DD4BF`, Accent `#84CC16`
+
+---
+
+## 🚀 How To Run
+
+### 1. Run Development Server
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+```
+Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+### 2. Build & Test Offline Production Release
+```bash
+npm run build
+npm run start
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## ⌨️ Debugger Keyboard Shortcuts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Key | Action | Description |
+| :--- | :--- | :--- |
+| `<Space>` | **Play / Pause** | Toggle simulation playback execution |
+| `<F8>` or `<→>` | **Step Forward** | Advances execution to the next frame |
+| `<F7>` or `<←>` | **Step Back** | Rewinds execution to the previous frame |
+| `<R>` | **Reset** | Resets simulation back to Frame 1 |
+| `<?>` | **Shortcuts Help** | Toggle IDE shortcuts cheat sheet modal |
 
-## Learn More
+---
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 📖 Full Documentation
+For complete technical specifications, PRD/SRS compliance matrix, and detailed algorithm topic step traces, see:
+- [docs/DOCUMENTATION.md](file:///home/klein/Projects/nekolaiv/web-frontend/algoviz/docs/DOCUMENTATION.md)

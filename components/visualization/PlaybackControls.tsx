@@ -1,6 +1,9 @@
 'use client';
 
 import React from 'react';
+import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
+import { Play, Pause, RotateCcw, StepForward, StepBack } from 'lucide-react';
 
 interface PlaybackControlsProps {
   currentFrameIndex: number;
@@ -55,42 +58,63 @@ export function PlaybackControls({
             Step {currentFrameIndex + 1} of {totalFrames}
           </span>
           <span className="text-[var(--text-muted)]">|</span>
-          <span className="text-[var(--syntax-number)] font-mono">{speed}x Speed</span>
+          <Badge variant="keyword">{speed}x Speed</Badge>
         </div>
 
         {/* Control Buttons Cluster */}
         <div className="flex items-center gap-2 flex-wrap justify-end">
-          <button
+          <Button
+            variant="destructive"
+            size="sm"
             onClick={onReset}
-            className="px-2.5 py-1.5 rounded bg-[var(--bg-panel)] hover:bg-[var(--border-color)] border border-[var(--border-color)] text-rose-400 font-bold text-[11px] transition-colors cursor-pointer"
             title="Reset Simulation [R]"
+            className="gap-1 bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/30"
           >
-            Reset (R)
-          </button>
+            <RotateCcw className="w-3.5 h-3.5" />
+            <span>Reset (R)</span>
+          </Button>
 
-          <button
+          <Button
+            variant="outline"
+            size="sm"
             onClick={onStepBackward}
-            className="px-3 py-1.5 rounded bg-[var(--bg-panel)] hover:bg-[var(--border-color)] border border-[var(--border-color)] text-[var(--text-primary)] font-bold text-[11px] transition-colors cursor-pointer"
             title="Step Back [F7 or ←]"
+            className="gap-1"
           >
-            ← Step (F7)
-          </button>
+            <StepBack className="w-3.5 h-3.5" />
+            <span>Step (F7)</span>
+          </Button>
 
-          <button
+          <Button
+            variant="default"
+            size="sm"
             onClick={onTogglePlay}
-            className="px-4 py-1.5 rounded bg-[var(--primary-brand)] hover:opacity-90 text-white font-bold text-[11px] transition-opacity cursor-pointer shadow"
             title="Play / Pause [Space]"
+            className="gap-1 min-w-[110px]"
           >
-            {isPlaying ? 'Pause (Space)' : 'Play (Space)'}
-          </button>
+            {isPlaying ? (
+              <>
+                <Pause className="w-3.5 h-3.5" />
+                <span>Pause (Space)</span>
+              </>
+            ) : (
+              <>
+                <Play className="w-3.5 h-3.5 fill-current" />
+                <span>Play (Space)</span>
+              </>
+            )}
+          </Button>
 
-          <button
+          <Button
+            variant="outline"
+            size="sm"
             onClick={onStepForward}
-            className="px-3 py-1.5 rounded bg-[var(--bg-panel)] hover:bg-[var(--border-color)] border border-[var(--border-color)] text-[var(--text-primary)] font-bold text-[11px] transition-colors cursor-pointer"
             title="Step Forward [F8 or →]"
+            className="gap-1"
           >
-            Step (F8) →
-          </button>
+            <span>Step (F8)</span>
+            <StepForward className="w-3.5 h-3.5" />
+          </Button>
         </div>
       </div>
     </div>
