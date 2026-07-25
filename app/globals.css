@@ -1,26 +1,147 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@layer base {
+  :root,
+  [data-theme="default"] {
+    --background: #0f172a;
+    --surface: #1e293b;
+    --surface-hover: #334155;
+    --border: #334155;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --primary: #3b82f6;
+    --primary-hover: #2563eb;
+    --primary-glow: rgba(59, 130, 246, 0.25);
+    --accent: #06b6d4;
+    --accent-glow: rgba(6, 182, 212, 0.25);
+    
+    /* Code & Memory States */
+    --code-bg: #090d16;
+    --line-active: rgba(59, 130, 246, 0.2);
+    --state-comparing: #f59e0b;
+    --state-swapping: #ef4444;
+    --state-sorted: #10b981;
+    --state-active: #3b82f6;
+  }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  [data-theme="dark"] {
+    --background: #09090b;
+    --surface: #18181b;
+    --surface-hover: #27272a;
+    --border: #27272a;
+    --text-main: #fafafa;
+    --text-muted: #a1a1aa;
+    --primary: #6366f1;
+    --primary-hover: #4f46e5;
+    --primary-glow: rgba(99, 102, 241, 0.25);
+    --accent: #8b5cf6;
+    --accent-glow: rgba(139, 92, 246, 0.25);
+    
+    --code-bg: #030712;
+    --line-active: rgba(99, 102, 241, 0.25);
+    --state-comparing: #fbbf24;
+    --state-swapping: #f87171;
+    --state-sorted: #34d399;
+    --state-active: #818cf8;
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  [data-theme="cyberpunk"] {
+    --background: #0d0221;
+    --surface: #190938;
+    --surface-hover: #2a1254;
+    --border: #ff007f;
+    --text-main: #00f0ff;
+    --text-muted: #b892ff;
+    --primary: #ff007f;
+    --primary-hover: #d6006b;
+    --primary-glow: rgba(255, 0, 127, 0.4);
+    --accent: #00f0ff;
+    --accent-glow: rgba(0, 240, 255, 0.4);
+    
+    --code-bg: #06010f;
+    --line-active: rgba(255, 0, 127, 0.3);
+    --state-comparing: #ffe600;
+    --state-swapping: #ff007f;
+    --state-sorted: #00ff66;
+    --state-active: #00f0ff;
+  }
+
+  [data-theme="dracula"] {
+    --background: #282a36;
+    --surface: #343746;
+    --surface-hover: #44475a;
+    --border: #6272a4;
+    --text-main: #f8f8f2;
+    --text-muted: #6272a4;
+    --primary: #ff79c6;
+    --primary-hover: #ff92d0;
+    --primary-glow: rgba(255, 121, 198, 0.3);
+    --accent: #bd93f9;
+    --accent-glow: rgba(189, 147, 249, 0.3);
+    
+    --code-bg: #1e1f29;
+    --line-active: rgba(189, 147, 249, 0.3);
+    --state-comparing: #ffb86c;
+    --state-swapping: #ff5555;
+    --state-sorted: #50fa7b;
+    --state-active: #8be9fd;
+  }
+
+  [data-theme="emerald"] {
+    --background: #022c22;
+    --surface: #064e3b;
+    --surface-hover: #047857;
+    --border: #059669;
+    --text-main: #ecfdf5;
+    --text-muted: #6ee7b7;
+    --primary: #10b981;
+    --primary-hover: #059669;
+    --primary-glow: rgba(16, 185, 129, 0.3);
+    --accent: #34d399;
+    --accent-glow: rgba(52, 211, 153, 0.3);
+    
+    --code-bg: #011c15;
+    --line-active: rgba(16, 185, 129, 0.3);
+    --state-comparing: #f59e0b;
+    --state-swapping: #ef4444;
+    --state-sorted: #34d399;
+    --state-active: #6ee7b7;
   }
 }
 
 body {
+  background-color: var(--background);
+  color: var(--text-main);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Glassmorphism & Custom Card Utility */
+.glass-panel {
+  background: var(--surface);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+}
+
+.glow-primary {
+  box-shadow: 0 0 20px var(--primary-glow);
+}
+
+.glow-accent {
+  box-shadow: 0 0 20px var(--accent-glow);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
   background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
 }
