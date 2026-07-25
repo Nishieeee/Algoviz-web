@@ -69,14 +69,25 @@ export function Sidebar() {
           <span className="text-[10px] font-bold text-[var(--text-muted)] uppercase block mb-1">C++ MODULE TREE</span>
           <div className="pl-2 border-l border-[var(--border-color)] space-y-1">
             <div className="text-[var(--text-secondary)]">📁 01_foundations</div>
-            <div className="pl-3 text-[var(--text-muted)]">📄 variables.cpp</div>
+            <Link href="/visualization/variables_and_types" className="pl-3 text-[var(--text-muted)] hover:text-[var(--primary-brand)] block transition-colors">
+              📄 variables.cpp
+            </Link>
+
             <div className="text-[var(--text-secondary)]">📁 02_data_structures</div>
-            <div className="pl-3 text-[var(--text-muted)]">📄 array_mem.cpp</div>
+            <Link href="/visualization/array_traversal" className="pl-3 text-[var(--text-muted)] hover:text-[var(--primary-brand)] block transition-colors">
+              📄 array_mem.cpp
+            </Link>
+
             <div className="text-[var(--text-secondary)]">📁 03_algorithms</div>
-            <div className="pl-3 text-[var(--syntax-keyword)] font-semibold">📄 bubble_sort.cpp</div>
-            <div className="pl-3 text-[var(--text-muted)]">📄 selection_sort.cpp</div>
+            <Link href="/visualization/bubble_sort" className="pl-3 text-[var(--syntax-keyword)] font-semibold hover:text-[var(--primary-brand)] block transition-colors">
+              📄 bubble_sort.cpp
+            </Link>
+            <Link href="/visualization/selection_sort" className="pl-3 text-[var(--text-muted)] hover:text-[var(--primary-brand)] block transition-colors">
+              📄 selection_sort.cpp
+            </Link>
           </div>
         </div>
+
       </nav>
 
       {/* Footer IDE Status */}

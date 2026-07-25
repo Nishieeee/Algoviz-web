@@ -139,12 +139,13 @@ export default function Home() {
 
               <div className="flex items-center justify-between pt-2 border-t border-[var(--border-color)] text-[11px]">
                 <span className="text-[var(--text-muted)]">{topic.frames.length} Execution Frames</span>
-                <button
-                  onClick={() => alert(`Launching C++ Visualizer Debugger for ${topic.filename}`)}
-                  className="px-3 py-1 rounded bg-[var(--primary-brand)] text-white hover:opacity-90 transition-opacity font-bold cursor-pointer"
+                <Link
+                  href={`/visualization/${topic.id}`}
+                  className="px-3 py-1 rounded bg-[var(--primary-brand)] text-white hover:opacity-90 transition-opacity font-bold cursor-pointer inline-flex items-center gap-1"
                 >
-                  Run Debugger ▶
-                </button>
+                  <span>Run Debugger</span>
+                  <span>▶</span>
+                </Link>
               </div>
             </div>
           ))}
