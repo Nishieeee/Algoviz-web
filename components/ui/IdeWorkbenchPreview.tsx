@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 
 interface FrameState {
   line: number;
@@ -13,7 +13,7 @@ interface FrameState {
 const IDE_FRAMES: FrameState[] = [
   {
     line: 3,
-    description: 'Comparing arr[i] (25) and arr[i+1] (12) at memory 0x7ffe00 and 0x7ffe04',
+    description: 'Pass 1: Comparing arr[0] (25) and arr[1] (12) at memory slots 0x7ffe00 and 0x7ffe04',
     variables: [
       { name: 'n', type: 'int', val: '5', addr: '0x7ffd80' },
       { name: 'i', type: 'int', val: '0', addr: '0x7ffd84' },
@@ -31,7 +31,7 @@ const IDE_FRAMES: FrameState[] = [
   },
   {
     line: 4,
-    description: 'arr[i] > arr[i+1] (25 > 12) is TRUE. Executing std::swap(arr[0], arr[1])',
+    description: '25 > 12 is TRUE. Swapping arr[0] and arr[1] -> Array: [12, 25, 48, 33, 8]',
     variables: [
       { name: 'n', type: 'int', val: '5', addr: '0x7ffd80' },
       { name: 'i', type: 'int', val: '0', addr: '0x7ffd84' },
@@ -49,7 +49,25 @@ const IDE_FRAMES: FrameState[] = [
   },
   {
     line: 3,
-    description: 'Incremented i to 2. Comparing arr[2] (48) and arr[3] (33)',
+    description: 'Pass 1: Comparing arr[1] (25) and arr[2] (48). 25 < 48 is FALSE. No swap needed.',
+    variables: [
+      { name: 'n', type: 'int', val: '5', addr: '0x7ffd80' },
+      { name: 'i', type: 'int', val: '1', addr: '0x7ffd84' },
+      { name: 'arr[i]', type: 'int', val: '25', addr: '0x7ffe04' },
+      { name: 'arr[i+1]', type: 'int', val: '48', addr: '0x7ffe08' },
+    ],
+    memory: [
+      { val: 12, state: 'default', addr: '0x7ffe00' },
+      { val: 25, state: 'comparing', addr: '0x7ffe04' },
+      { val: 48, state: 'comparing', addr: '0x7ffe08' },
+      { val: 33, state: 'default', addr: '0x7ffe0c' },
+      { val: 8, state: 'default', addr: '0x7ffe10' },
+    ],
+    pointers: [{ name: 'i', idx: 1 }, { name: 'i+1', idx: 2 }],
+  },
+  {
+    line: 3,
+    description: 'Pass 1: Comparing arr[2] (48) and arr[3] (33)',
     variables: [
       { name: 'n', type: 'int', val: '5', addr: '0x7ffd80' },
       { name: 'i', type: 'int', val: '2', addr: '0x7ffd84' },
@@ -66,18 +84,171 @@ const IDE_FRAMES: FrameState[] = [
     pointers: [{ name: 'i', idx: 2 }, { name: 'i+1', idx: 3 }],
   },
   {
-    line: 6,
-    description: 'Pass 1 complete. Element 48 locked at memory index 4 [0x7ffe10]',
+    line: 4,
+    description: '48 > 33 is TRUE. Swapping arr[2] and arr[3] -> Array: [12, 25, 33, 48, 8]',
     variables: [
       { name: 'n', type: 'int', val: '5', addr: '0x7ffd80' },
-      { name: 'i', type: 'int', val: '4', addr: '0x7ffd84' },
-      { name: 'sorted_idx', type: 'int', val: '4', addr: '0x7ffe10' },
+      { name: 'i', type: 'int', val: '2', addr: '0x7ffd84' },
+      { name: 'temp', type: 'int', val: '48', addr: '0x7ffd88' },
     ],
     memory: [
-      { val: 12, state: 'sorted', addr: '0x7ffe00' },
-      { val: 25, state: 'sorted', addr: '0x7ffe04' },
-      { val: 33, state: 'sorted', addr: '0x7ffe08' },
-      { val: 8, state: 'sorted', addr: '0x7ffe0c' },
+      { val: 12, state: 'default', addr: '0x7ffe00' },
+      { val: 25, state: 'default', addr: '0x7ffe04' },
+      { val: 33, state: 'swapping', addr: '0x7ffe08' },
+      { val: 48, state: 'swapping', addr: '0x7ffe0c' },
+      { val: 8, state: 'default', addr: '0x7ffe10' },
+    ],
+    pointers: [{ name: 'i', idx: 2 }, { name: 'i+1', idx: 3 }],
+  },
+  {
+    line: 3,
+    description: 'Pass 1: Comparing arr[3] (48) and arr[4] (8)',
+    variables: [
+      { name: 'n', type: 'int', val: '5', addr: '0x7ffd80' },
+      { name: 'i', type: 'int', val: '3', addr: '0x7ffd84' },
+      { name: 'arr[i]', type: 'int', val: '48', addr: '0x7ffe0c' },
+      { name: 'arr[i+1]', type: 'int', val: '8', addr: '0x7ffe10' },
+    ],
+    memory: [
+      { val: 12, state: 'default', addr: '0x7ffe00' },
+      { val: 25, state: 'default', addr: '0x7ffe04' },
+      { val: 33, state: 'default', addr: '0x7ffe08' },
+      { val: 48, state: 'comparing', addr: '0x7ffe0c' },
+      { val: 8, state: 'comparing', addr: '0x7ffe10' },
+    ],
+    pointers: [{ name: 'i', idx: 3 }, { name: 'i+1', idx: 4 }],
+  },
+  {
+    line: 4,
+    description: '48 > 8 is TRUE. Swapping arr[3] and arr[4] -> Array: [12, 25, 33, 8, 48]. Pass 1 complete!',
+    variables: [
+      { name: 'n', type: 'int', val: '5', addr: '0x7ffd80' },
+      { name: 'i', type: 'int', val: '3', addr: '0x7ffd84' },
+      { name: 'temp', type: 'int', val: '48', addr: '0x7ffd88' },
+    ],
+    memory: [
+      { val: 12, state: 'default', addr: '0x7ffe00' },
+      { val: 25, state: 'default', addr: '0x7ffe04' },
+      { val: 33, state: 'default', addr: '0x7ffe08' },
+      { val: 8, state: 'swapping', addr: '0x7ffe0c' },
+      { val: 48, state: 'sorted', addr: '0x7ffe10' },
+    ],
+    pointers: [{ name: 'i', idx: 3 }, { name: 'i+1', idx: 4 }],
+  },
+  {
+    line: 3,
+    description: 'Pass 2: Comparing arr[2] (33) and arr[3] (8)',
+    variables: [
+      { name: 'n', type: 'int', val: '5', addr: '0x7ffd80' },
+      { name: 'i', type: 'int', val: '2', addr: '0x7ffd84' },
+      { name: 'arr[i]', type: 'int', val: '33', addr: '0x7ffe08' },
+      { name: 'arr[i+1]', type: 'int', val: '8', addr: '0x7ffe0c' },
+    ],
+    memory: [
+      { val: 12, state: 'default', addr: '0x7ffe00' },
+      { val: 25, state: 'default', addr: '0x7ffe04' },
+      { val: 33, state: 'comparing', addr: '0x7ffe08' },
+      { val: 8, state: 'comparing', addr: '0x7ffe0c' },
+      { val: 48, state: 'sorted', addr: '0x7ffe10' },
+    ],
+    pointers: [{ name: 'i', idx: 2 }, { name: 'i+1', idx: 3 }],
+  },
+  {
+    line: 4,
+    description: '33 > 8 is TRUE. Swapping arr[2] and arr[3] -> Array: [12, 25, 8, 33, 48]. Pass 2 complete!',
+    variables: [
+      { name: 'n', type: 'int', val: '5', addr: '0x7ffd80' },
+      { name: 'i', type: 'int', val: '2', addr: '0x7ffd84' },
+    ],
+    memory: [
+      { val: 12, state: 'default', addr: '0x7ffe00' },
+      { val: 25, state: 'default', addr: '0x7ffe04' },
+      { val: 8, state: 'swapping', addr: '0x7ffe08' },
+      { val: 33, state: 'sorted', addr: '0x7ffe0c' },
+      { val: 48, state: 'sorted', addr: '0x7ffe10' },
+    ],
+    pointers: [{ name: 'i', idx: 2 }, { name: 'i+1', idx: 3 }],
+  },
+  {
+    line: 3,
+    description: 'Pass 3: Comparing arr[1] (25) and arr[2] (8)',
+    variables: [
+      { name: 'n', type: 'int', val: '5', addr: '0x7ffd80' },
+      { name: 'i', type: 'int', val: '1', addr: '0x7ffd84' },
+      { name: 'arr[i]', type: 'int', val: '25', addr: '0x7ffe04' },
+      { name: 'arr[i+1]', type: 'int', val: '8', addr: '0x7ffe08' },
+    ],
+    memory: [
+      { val: 12, state: 'default', addr: '0x7ffe00' },
+      { val: 25, state: 'comparing', addr: '0x7ffe04' },
+      { val: 8, state: 'comparing', addr: '0x7ffe08' },
+      { val: 33, state: 'sorted', addr: '0x7ffe0c' },
+      { val: 48, state: 'sorted', addr: '0x7ffe10' },
+    ],
+    pointers: [{ name: 'i', idx: 1 }, { name: 'i+1', idx: 2 }],
+  },
+  {
+    line: 4,
+    description: '25 > 8 is TRUE. Swapping arr[1] and arr[2] -> Array: [12, 8, 25, 33, 48]. Pass 3 complete!',
+    variables: [
+      { name: 'n', type: 'int', val: '5', addr: '0x7ffd80' },
+      { name: 'i', type: 'int', val: '1', addr: '0x7ffd84' },
+    ],
+    memory: [
+      { val: 12, state: 'default', addr: '0x7ffe00' },
+      { val: 8, state: 'swapping', addr: '0x7ffe04' },
+      { val: 25, state: 'sorted', addr: '0x7ffe08' },
+      { val: 33, state: 'sorted', addr: '0x7ffe0c' },
+      { val: 48, state: 'sorted', addr: '0x7ffe10' },
+    ],
+    pointers: [{ name: 'i', idx: 1 }, { name: 'i+1', idx: 2 }],
+  },
+  {
+    line: 3,
+    description: 'Pass 4: Comparing arr[0] (12) and arr[1] (8)',
+    variables: [
+      { name: 'n', type: 'int', val: '5', addr: '0x7ffd80' },
+      { name: 'i', type: 'int', val: '0', addr: '0x7ffd84' },
+      { name: 'arr[i]', type: 'int', val: '12', addr: '0x7ffe00' },
+      { name: 'arr[i+1]', type: 'int', val: '8', addr: '0x7ffe04' },
+    ],
+    memory: [
+      { val: 12, state: 'comparing', addr: '0x7ffe00' },
+      { val: 8, state: 'comparing', addr: '0x7ffe04' },
+      { val: 25, state: 'sorted', addr: '0x7ffe08' },
+      { val: 33, state: 'sorted', addr: '0x7ffe0c' },
+      { val: 48, state: 'sorted', addr: '0x7ffe10' },
+    ],
+    pointers: [{ name: 'i', idx: 0 }, { name: 'i+1', idx: 1 }],
+  },
+  {
+    line: 4,
+    description: '12 > 8 is TRUE. Swapping arr[0] and arr[1] -> Array: [8, 12, 25, 33, 48]',
+    variables: [
+      { name: 'n', type: 'int', val: '5', addr: '0x7ffd80' },
+      { name: 'i', type: 'int', val: '0', addr: '0x7ffd84' },
+    ],
+    memory: [
+      { val: 8, state: 'swapping', addr: '0x7ffe00' },
+      { val: 12, state: 'swapping', addr: '0x7ffe04' },
+      { val: 25, state: 'sorted', addr: '0x7ffe08' },
+      { val: 33, state: 'sorted', addr: '0x7ffe0c' },
+      { val: 48, state: 'sorted', addr: '0x7ffe10' },
+    ],
+    pointers: [{ name: 'i', idx: 0 }, { name: 'i+1', idx: 1 }],
+  },
+  {
+    line: 7,
+    description: 'Bubble Sort execution complete! All RAM memory slots fully sorted: [8, 12, 25, 33, 48]',
+    variables: [
+      { name: 'n', type: 'int', val: '5', addr: '0x7ffd80' },
+      { name: 'status', type: 'string', val: 'SORTED', addr: '0x7ffd84' },
+    ],
+    memory: [
+      { val: 8, state: 'sorted', addr: '0x7ffe00' },
+      { val: 12, state: 'sorted', addr: '0x7ffe04' },
+      { val: 25, state: 'sorted', addr: '0x7ffe08' },
+      { val: 33, state: 'sorted', addr: '0x7ffe0c' },
       { val: 48, state: 'sorted', addr: '0x7ffe10' },
     ],
     pointers: [{ name: 'done', idx: 4 }],
@@ -98,6 +269,53 @@ export function IdeWorkbenchPreview() {
   const [frameIdx, setFrameIdx] = useState(0);
   const [isPlaying, setIsPlaying] = useState(true);
 
+  const stepForward = useCallback(() => {
+    setFrameIdx((prev) => (prev + 1) % IDE_FRAMES.length);
+    setIsPlaying(false);
+  }, []);
+
+  const stepBackward = useCallback(() => {
+    setFrameIdx((prev) => (prev > 0 ? prev - 1 : IDE_FRAMES.length - 1));
+    setIsPlaying(false);
+  }, []);
+
+  const resetSimulation = useCallback(() => {
+    setFrameIdx(0);
+    setIsPlaying(false);
+  }, []);
+
+  const togglePlay = useCallback(() => {
+    setIsPlaying((prev) => !prev);
+  }, []);
+
+  // Global Keyboard Shortcuts Listener
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable)) {
+        return;
+      }
+
+      if (e.code === 'Space') {
+        e.preventDefault();
+        togglePlay();
+      } else if (e.code === 'F8' || e.code === 'ArrowRight') {
+        e.preventDefault();
+        stepForward();
+      } else if (e.code === 'F7' || e.code === 'ArrowLeft') {
+        e.preventDefault();
+        stepBackward();
+      } else if (e.key === 'r' || e.key === 'R') {
+        e.preventDefault();
+        resetSimulation();
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [togglePlay, stepForward, stepBackward, resetSimulation]);
+
+  // Automated timer stepping
   useEffect(() => {
     if (!isPlaying) return;
     const timer = setInterval(() => {
@@ -119,7 +337,7 @@ export function IdeWorkbenchPreview() {
             <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80 inline-block" />
           </div>
           <span className="text-[var(--text-primary)] font-bold flex items-center gap-1.5">
-            <span className="text-[var(--syntax-keyword)] font-mono">[C++]</span> bubble_sort.cpp — WMSU Debugger Studio
+            <span className="text-[var(--syntax-keyword)] font-mono">[C++]</span> bubble_sort.cpp — Step {frameIdx + 1} of {IDE_FRAMES.length}
           </span>
         </div>
 
@@ -228,37 +446,65 @@ export function IdeWorkbenchPreview() {
         </div>
       </div>
 
-      {/* Debugger Step Console & Controls Footer */}
-      <div className="ide-header px-4 py-2.5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
-        <div className="flex items-center gap-2 text-[11px] text-[var(--text-primary)] w-full sm:w-auto overflow-hidden">
-          <span className="px-2 py-0.5 rounded bg-[var(--border-color)] text-[var(--text-secondary)] font-bold text-[10px]">
-            DEBUG CONSOLE
+      {/* 1. Dedicated Debug Console Output Log Window */}
+      <div className="bg-[var(--bg-editor)] px-4 py-2.5 border-t border-[var(--border-color)] space-y-1">
+        <div className="flex items-center justify-between text-[10px] text-[var(--text-muted)] font-mono">
+          <span className="font-bold text-[var(--syntax-keyword)] uppercase tracking-wider flex items-center gap-1.5">
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 inline-block" />
+            DEBUG CONSOLE OUTPUT
           </span>
-          <span className="truncate text-[var(--text-secondary)]">{currentFrame.description}</span>
+          <span className="text-[9px] text-[var(--text-muted)]">stdout (100% Offline)</span>
+        </div>
+        <div className="p-2 rounded bg-[var(--bg-main)] border border-[var(--border-color)] text-[11px] font-mono text-[var(--text-primary)] flex items-start gap-2">
+          <span className="text-[var(--syntax-keyword)] font-bold font-mono text-[11px] select-none">&gt;</span>
+          <p className="leading-snug break-words font-mono text-[11px]">{currentFrame.description}</p>
+        </div>
+      </div>
+
+      {/* 2. Dedicated Debugger Playback Controls Toolbar */}
+      <div className="ide-header px-4 py-2.5 border-t border-[var(--border-color)] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+        <div className="flex items-center gap-3 text-[11px] text-[var(--text-secondary)] font-mono">
+          <span className="font-bold text-[var(--text-primary)]">
+            Step {frameIdx + 1} of {IDE_FRAMES.length}
+          </span>
+          <span className="text-[var(--text-muted)]">|</span>
+          <span className="text-[var(--syntax-number)] font-mono">
+            {Math.round(((frameIdx + 1) / IDE_FRAMES.length) * 100)}% Progress
+          </span>
         </div>
 
-        <div className="flex items-center gap-2 flex-shrink-0">
+        {/* Playback Control Cluster */}
+        <div className="flex items-center gap-2 flex-wrap justify-end">
           <button
-            onClick={() => setFrameIdx((prev) => (prev > 0 ? prev - 1 : IDE_FRAMES.length - 1))}
-            className="px-2.5 py-1 rounded bg-[var(--bg-panel)] hover:bg-[var(--border-color)] border border-[var(--border-color)] text-[var(--text-primary)] font-bold text-[11px] transition-colors cursor-pointer"
-            title="Step Back [F7]"
+            onClick={resetSimulation}
+            className="px-2.5 py-1.5 rounded bg-[var(--bg-panel)] hover:bg-[var(--border-color)] border border-[var(--border-color)] text-rose-400 font-bold text-[11px] transition-colors cursor-pointer"
+            title="Reset Simulation [R]"
           >
-            ← Step
+            Reset (R)
           </button>
 
           <button
-            onClick={() => setIsPlaying(!isPlaying)}
-            className="px-3 py-1 rounded bg-[var(--primary-brand)] hover:opacity-90 text-white font-bold text-[11px] transition-opacity cursor-pointer shadow"
+            onClick={stepBackward}
+            className="px-3 py-1.5 rounded bg-[var(--bg-panel)] hover:bg-[var(--border-color)] border border-[var(--border-color)] text-[var(--text-primary)] font-bold text-[11px] transition-colors cursor-pointer"
+            title="Step Back [F7 or ←]"
           >
-            {isPlaying ? 'Pause' : 'Play'}
+            ← Step (F7)
           </button>
 
           <button
-            onClick={() => setFrameIdx((prev) => (prev + 1) % IDE_FRAMES.length)}
-            className="px-2.5 py-1 rounded bg-[var(--bg-panel)] hover:bg-[var(--border-color)] border border-[var(--border-color)] text-[var(--text-primary)] font-bold text-[11px] transition-colors cursor-pointer"
-            title="Step Forward [F8]"
+            onClick={togglePlay}
+            className="px-4 py-1.5 rounded bg-[var(--primary-brand)] hover:opacity-90 text-white font-bold text-[11px] transition-opacity cursor-pointer shadow"
+            title="Play / Pause [Space]"
           >
-            Step →
+            {isPlaying ? 'Pause (Space)' : 'Play (Space)'}
+          </button>
+
+          <button
+            onClick={stepForward}
+            className="px-3 py-1.5 rounded bg-[var(--bg-panel)] hover:bg-[var(--border-color)] border border-[var(--border-color)] text-[var(--text-primary)] font-bold text-[11px] transition-colors cursor-pointer"
+            title="Step Forward [F8 or →]"
+          >
+            Step (F8) →
           </button>
         </div>
       </div>

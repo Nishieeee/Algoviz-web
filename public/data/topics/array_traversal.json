@@ -1,0 +1,106 @@
+{
+  "id": "array_traversal",
+  "filename": "02_array_traverse.cpp",
+  "title": "Array Traversal & Memory Layout",
+  "category": "data_structures",
+  "difficulty": "beginner",
+  "summary": "Visualize contiguous RAM address offsets, index pointers, and loop iterations.",
+  "codeSnippet": "void traverseArray(int arr[], int n) {\n    for (int i = 0; i < n; i++) {\n        std::cout << arr[i] << \" \";\n    }\n}",
+  "frames": [
+    {
+      "id": "frame_1",
+      "activeLine": 2,
+      "description": "Initialized loop index pointer i = 0 pointing to array index [0] at memory address 0x7ffe00",
+      "memoryState": {
+        "variables": [
+          { "name": "n", "type": "int", "value": 5, "address": "0x7ffd80" },
+          { "name": "i", "type": "int", "value": 0, "address": "0x7ffd84", "highlighted": true }
+        ],
+        "array": [
+          { "index": 0, "value": 10, "address": "0x7ffe00", "state": "active" },
+          { "index": 1, "value": 20, "address": "0x7ffe04", "state": "default" },
+          { "index": 2, "value": 30, "address": "0x7ffe08", "state": "default" },
+          { "index": 3, "value": 40, "address": "0x7ffe0c", "state": "default" },
+          { "index": 4, "value": 50, "address": "0x7ffe10", "state": "default" }
+        ],
+        "pointers": { "i": 0 }
+      }
+    },
+    {
+      "id": "frame_2",
+      "activeLine": 3,
+      "description": "Accessed and output element arr[0] = 10 from memory address 0x7ffe00",
+      "memoryState": {
+        "variables": [
+          { "name": "n", "type": "int", "value": 5, "address": "0x7ffd80" },
+          { "name": "i", "type": "int", "value": 0, "address": "0x7ffd84" }
+        ],
+        "array": [
+          { "index": 0, "value": 10, "address": "0x7ffe00", "state": "sorted" },
+          { "index": 1, "value": 20, "address": "0x7ffe04", "state": "default" },
+          { "index": 2, "value": 30, "address": "0x7ffe08", "state": "default" },
+          { "index": 3, "value": 40, "address": "0x7ffe0c", "state": "default" },
+          { "index": 4, "value": 50, "address": "0x7ffe10", "state": "default" }
+        ],
+        "pointers": { "i": 0 }
+      }
+    },
+    {
+      "id": "frame_3",
+      "activeLine": 2,
+      "description": "Incremented i to 1 (+4 bytes offset to 0x7ffe04)",
+      "memoryState": {
+        "variables": [
+          { "name": "n", "type": "int", "value": 5, "address": "0x7ffd80" },
+          { "name": "i", "type": "int", "value": 1, "address": "0x7ffd84", "highlighted": true }
+        ],
+        "array": [
+          { "index": 0, "value": 10, "address": "0x7ffe00", "state": "sorted" },
+          { "index": 1, "value": 20, "address": "0x7ffe04", "state": "active" },
+          { "index": 2, "value": 30, "address": "0x7ffe08", "state": "default" },
+          { "index": 3, "value": 40, "address": "0x7ffe0c", "state": "default" },
+          { "index": 4, "value": 50, "address": "0x7ffe10", "state": "default" }
+        ],
+        "pointers": { "i": 1 }
+      }
+    },
+    {
+      "id": "frame_4",
+      "activeLine": 2,
+      "description": "Incremented i to 2 (+4 bytes offset to 0x7ffe08)",
+      "memoryState": {
+        "variables": [
+          { "name": "n", "type": "int", "value": 5, "address": "0x7ffd80" },
+          { "name": "i", "type": "int", "value": 2, "address": "0x7ffd84", "highlighted": true }
+        ],
+        "array": [
+          { "index": 0, "value": 10, "address": "0x7ffe00", "state": "sorted" },
+          { "index": 1, "value": 20, "address": "0x7ffe04", "state": "sorted" },
+          { "index": 2, "value": 30, "address": "0x7ffe08", "state": "active" },
+          { "index": 3, "value": 40, "address": "0x7ffe0c", "state": "default" },
+          { "index": 4, "value": 50, "address": "0x7ffe10", "state": "default" }
+        ],
+        "pointers": { "i": 2 }
+      }
+    },
+    {
+      "id": "frame_5",
+      "activeLine": 2,
+      "description": "Completed loop iteration across all 5 contiguous array memory slots",
+      "memoryState": {
+        "variables": [
+          { "name": "n", "type": "int", "value": 5, "address": "0x7ffd80" },
+          { "name": "i", "type": "int", "value": 5, "address": "0x7ffd84" }
+        ],
+        "array": [
+          { "index": 0, "value": 10, "address": "0x7ffe00", "state": "sorted" },
+          { "index": 1, "value": 20, "address": "0x7ffe04", "state": "sorted" },
+          { "index": 2, "value": 30, "address": "0x7ffe08", "state": "sorted" },
+          { "index": 3, "value": 40, "address": "0x7ffe0c", "state": "sorted" },
+          { "index": 4, "value": 50, "address": "0x7ffe10", "state": "sorted" }
+        ],
+        "pointers": { "i": 5 }
+      }
+    }
+  ]
+}

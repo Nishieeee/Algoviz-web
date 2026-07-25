@@ -1,0 +1,279 @@
+{
+  "id": "bubble_sort",
+  "filename": "03_bubble_sort.cpp",
+  "title": "Bubble Sort Algorithm",
+  "category": "algorithms",
+  "difficulty": "intermediate",
+  "summary": "Watch adjacent elements compare and swap RAM slots until array is completely sorted.",
+  "codeSnippet": "void bubbleSort(int arr[], int n) {\n    for (int i = 0; i < n - 1; i++) {\n        if (arr[i] > arr[i + 1]) {\n            std::swap(arr[i], arr[i + 1]);\n        }\n    }\n}",
+  "frames": [
+    {
+      "id": "frame_1",
+      "activeLine": 3,
+      "description": "Pass 1: Comparing arr[0] (25) and arr[1] (12) at memory slots 0x7ffe00 and 0x7ffe04",
+      "memoryState": {
+        "variables": [
+          { "name": "n", "type": "int", "value": 5, "address": "0x7ffd80" },
+          { "name": "i", "type": "int", "value": 0, "address": "0x7ffd84" }
+        ],
+        "array": [
+          { "index": 0, "value": 25, "address": "0x7ffe00", "state": "comparing" },
+          { "index": 1, "value": 12, "address": "0x7ffe04", "state": "comparing" },
+          { "index": 2, "value": 48, "address": "0x7ffe08", "state": "default" },
+          { "index": 3, "value": 33, "address": "0x7ffe0c", "state": "default" },
+          { "index": 4, "value": 8, "address": "0x7ffe10", "state": "default" }
+        ],
+        "pointers": { "i": 0, "i+1": 1 }
+      }
+    },
+    {
+      "id": "frame_2",
+      "activeLine": 4,
+      "description": "25 > 12 is TRUE. Swapping arr[0] and arr[1] -> Array: [12, 25, 48, 33, 8]",
+      "memoryState": {
+        "variables": [
+          { "name": "n", "type": "int", "value": 5, "address": "0x7ffd80" },
+          { "name": "i", "type": "int", "value": 0, "address": "0x7ffd84" },
+          { "name": "temp", "type": "int", "value": 25, "address": "0x7ffd88" }
+        ],
+        "array": [
+          { "index": 0, "value": 12, "address": "0x7ffe00", "state": "swapping" },
+          { "index": 1, "value": 25, "address": "0x7ffe04", "state": "swapping" },
+          { "index": 2, "value": 48, "address": "0x7ffe08", "state": "default" },
+          { "index": 3, "value": 33, "address": "0x7ffe0c", "state": "default" },
+          { "index": 4, "value": 8, "address": "0x7ffe10", "state": "default" }
+        ],
+        "pointers": { "i": 0, "i+1": 1 }
+      }
+    },
+    {
+      "id": "frame_3",
+      "activeLine": 3,
+      "description": "Pass 1: Comparing arr[1] (25) and arr[2] (48). 25 < 48 is FALSE. No swap.",
+      "memoryState": {
+        "variables": [
+          { "name": "n", "type": "int", "value": 5, "address": "0x7ffd80" },
+          { "name": "i", "type": "int", "value": 1, "address": "0x7ffd84" }
+        ],
+        "array": [
+          { "index": 0, "value": 12, "address": "0x7ffe00", "state": "default" },
+          { "index": 1, "value": 25, "address": "0x7ffe04", "state": "comparing" },
+          { "index": 2, "value": 48, "address": "0x7ffe08", "state": "comparing" },
+          { "index": 3, "value": 33, "address": "0x7ffe0c", "state": "default" },
+          { "index": 4, "value": 8, "address": "0x7ffe10", "state": "default" }
+        ],
+        "pointers": { "i": 1, "i+1": 2 }
+      }
+    },
+    {
+      "id": "frame_4",
+      "activeLine": 3,
+      "description": "Pass 1: Comparing arr[2] (48) and arr[3] (33)",
+      "memoryState": {
+        "variables": [
+          { "name": "n", "type": "int", "value": 5, "address": "0x7ffd80" },
+          { "name": "i", "type": "int", "value": 2, "address": "0x7ffd84" }
+        ],
+        "array": [
+          { "index": 0, "value": 12, "address": "0x7ffe00", "state": "default" },
+          { "index": 1, "value": 25, "address": "0x7ffe04", "state": "default" },
+          { "index": 2, "value": 48, "address": "0x7ffe08", "state": "comparing" },
+          { "index": 3, "value": 33, "address": "0x7ffe0c", "state": "comparing" },
+          { "index": 4, "value": 8, "address": "0x7ffe10", "state": "default" }
+        ],
+        "pointers": { "i": 2, "i+1": 3 }
+      }
+    },
+    {
+      "id": "frame_5",
+      "activeLine": 4,
+      "description": "48 > 33 is TRUE. Swapping arr[2] and arr[3] -> Array: [12, 25, 33, 48, 8]",
+      "memoryState": {
+        "variables": [
+          { "name": "n", "type": "int", "value": 5, "address": "0x7ffd80" },
+          { "name": "i", "type": "int", "value": 2, "address": "0x7ffd84" },
+          { "name": "temp", "type": "int", "value": 48, "address": "0x7ffd88" }
+        ],
+        "array": [
+          { "index": 0, "value": 12, "address": "0x7ffe00", "state": "default" },
+          { "index": 1, "value": 25, "address": "0x7ffe04", "state": "default" },
+          { "index": 2, "value": 33, "address": "0x7ffe08", "state": "swapping" },
+          { "index": 3, "value": 48, "address": "0x7ffe0c", "state": "swapping" },
+          { "index": 4, "value": 8, "address": "0x7ffe10", "state": "default" }
+        ],
+        "pointers": { "i": 2, "i+1": 3 }
+      }
+    },
+    {
+      "id": "frame_6",
+      "activeLine": 3,
+      "description": "Pass 1: Comparing arr[3] (48) and arr[4] (8)",
+      "memoryState": {
+        "variables": [
+          { "name": "n", "type": "int", "value": 5, "address": "0x7ffd80" },
+          { "name": "i", "type": "int", "value": 3, "address": "0x7ffd84" }
+        ],
+        "array": [
+          { "index": 0, "value": 12, "address": "0x7ffe00", "state": "default" },
+          { "index": 1, "value": 25, "address": "0x7ffe04", "state": "default" },
+          { "index": 2, "value": 33, "address": "0x7ffe08", "state": "default" },
+          { "index": 3, "value": 48, "address": "0x7ffe0c", "state": "comparing" },
+          { "index": 4, "value": 8, "address": "0x7ffe10", "state": "comparing" }
+        ],
+        "pointers": { "i": 3, "i+1": 4 }
+      }
+    },
+    {
+      "id": "frame_7",
+      "activeLine": 4,
+      "description": "48 > 8 is TRUE. Swapping arr[3] and arr[4] -> Array: [12, 25, 33, 8, 48]. Pass 1 complete!",
+      "memoryState": {
+        "variables": [
+          { "name": "n", "type": "int", "value": 5, "address": "0x7ffd80" },
+          { "name": "i", "type": "int", "value": 3, "address": "0x7ffd84" }
+        ],
+        "array": [
+          { "index": 0, "value": 12, "address": "0x7ffe00", "state": "default" },
+          { "index": 1, "value": 25, "address": "0x7ffe04", "state": "default" },
+          { "index": 2, "value": 33, "address": "0x7ffe08", "state": "default" },
+          { "index": 3, "value": 8, "address": "0x7ffe0c", "state": "swapping" },
+          { "index": 4, "value": 48, "address": "0x7ffe10", "state": "sorted" }
+        ],
+        "pointers": { "i": 3, "i+1": 4 }
+      }
+    },
+    {
+      "id": "frame_8",
+      "activeLine": 3,
+      "description": "Pass 2: Comparing arr[2] (33) and arr[3] (8)",
+      "memoryState": {
+        "variables": [
+          { "name": "n", "type": "int", "value": 5, "address": "0x7ffd80" },
+          { "name": "i", "type": "int", "value": 2, "address": "0x7ffd84" }
+        ],
+        "array": [
+          { "index": 0, "value": 12, "address": "0x7ffe00", "state": "default" },
+          { "index": 1, "value": 25, "address": "0x7ffe04", "state": "default" },
+          { "index": 2, "value": 33, "address": "0x7ffe08", "state": "comparing" },
+          { "index": 3, "value": 8, "address": "0x7ffe0c", "state": "comparing" },
+          { "index": 4, "value": 48, "address": "0x7ffe10", "state": "sorted" }
+        ],
+        "pointers": { "i": 2, "i+1": 3 }
+      }
+    },
+    {
+      "id": "frame_9",
+      "activeLine": 4,
+      "description": "33 > 8 is TRUE. Swapping arr[2] and arr[3] -> Array: [12, 25, 8, 33, 48]. Pass 2 complete!",
+      "memoryState": {
+        "variables": [
+          { "name": "n", "type": "int", "value": 5, "address": "0x7ffd80" },
+          { "name": "i", "type": "int", "value": 2, "address": "0x7ffd84" }
+        ],
+        "array": [
+          { "index": 0, "value": 12, "address": "0x7ffe00", "state": "default" },
+          { "index": 1, "value": 25, "address": "0x7ffe04", "state": "default" },
+          { "index": 2, "value": 8, "address": "0x7ffe08", "state": "swapping" },
+          { "index": 3, "value": 33, "address": "0x7ffe0c", "state": "sorted" },
+          { "index": 4, "value": 48, "address": "0x7ffe10", "state": "sorted" }
+        ],
+        "pointers": { "i": 2, "i+1": 3 }
+      }
+    },
+    {
+      "id": "frame_10",
+      "activeLine": 3,
+      "description": "Pass 3: Comparing arr[1] (25) and arr[2] (8)",
+      "memoryState": {
+        "variables": [
+          { "name": "n", "type": "int", "value": 5, "address": "0x7ffd80" },
+          { "name": "i", "type": "int", "value": 1, "address": "0x7ffd84" }
+        ],
+        "array": [
+          { "index": 0, "value": 12, "address": "0x7ffe00", "state": "default" },
+          { "index": 1, "value": 25, "address": "0x7ffe04", "state": "comparing" },
+          { "index": 2, "value": 8, "address": "0x7ffe08", "state": "comparing" },
+          { "index": 3, "value": 33, "address": "0x7ffe0c", "state": "sorted" },
+          { "index": 4, "value": 48, "address": "0x7ffe10", "state": "sorted" }
+        ],
+        "pointers": { "i": 1, "i+1": 2 }
+      }
+    },
+    {
+      "id": "frame_11",
+      "activeLine": 4,
+      "description": "25 > 8 is TRUE. Swapping arr[1] and arr[2] -> Array: [12, 8, 25, 33, 48]. Pass 3 complete!",
+      "memoryState": {
+        "variables": [
+          { "name": "n", "type": "int", "value": 5, "address": "0x7ffd80" },
+          { "name": "i", "type": "int", "value": 1, "address": "0x7ffd84" }
+        ],
+        "array": [
+          { "index": 0, "value": 12, "address": "0x7ffe00", "state": "default" },
+          { "index": 1, "value": 8, "address": "0x7ffe04", "state": "swapping" },
+          { "index": 2, "value": 25, "address": "0x7ffe08", "state": "sorted" },
+          { "index": 3, "value": 33, "address": "0x7ffe0c", "state": "sorted" },
+          { "index": 4, "value": 48, "address": "0x7ffe10", "state": "sorted" }
+        ],
+        "pointers": { "i": 1, "i+1": 2 }
+      }
+    },
+    {
+      "id": "frame_12",
+      "activeLine": 3,
+      "description": "Pass 4: Comparing arr[0] (12) and arr[1] (8)",
+      "memoryState": {
+        "variables": [
+          { "name": "n", "type": "int", "value": 5, "address": "0x7ffd80" },
+          { "name": "i", "type": "int", "value": 0, "address": "0x7ffd84" }
+        ],
+        "array": [
+          { "index": 0, "value": 12, "address": "0x7ffe00", "state": "comparing" },
+          { "index": 1, "value": 8, "address": "0x7ffe04", "state": "comparing" },
+          { "index": 2, "value": 25, "address": "0x7ffe08", "state": "sorted" },
+          { "index": 3, "value": 33, "address": "0x7ffe0c", "state": "sorted" },
+          { "index": 4, "value": 48, "address": "0x7ffe10", "state": "sorted" }
+        ],
+        "pointers": { "i": 0, "i+1": 1 }
+      }
+    },
+    {
+      "id": "frame_13",
+      "activeLine": 4,
+      "description": "12 > 8 is TRUE. Swapping arr[0] and arr[1] -> Array: [8, 12, 25, 33, 48]",
+      "memoryState": {
+        "variables": [
+          { "name": "n", "type": "int", "value": 5, "address": "0x7ffd80" },
+          { "name": "i", "type": "int", "value": 0, "address": "0x7ffd84" }
+        ],
+        "array": [
+          { "index": 0, "value": 8, "address": "0x7ffe00", "state": "swapping" },
+          { "index": 1, "value": 12, "address": "0x7ffe04", "state": "swapping" },
+          { "index": 2, "value": 25, "address": "0x7ffe08", "state": "sorted" },
+          { "index": 3, "value": 33, "address": "0x7ffe0c", "state": "sorted" },
+          { "index": 4, "value": 48, "address": "0x7ffe10", "state": "sorted" }
+        ],
+        "pointers": { "i": 0, "i+1": 1 }
+      }
+    },
+    {
+      "id": "frame_14",
+      "activeLine": 7,
+      "description": "Bubble Sort execution complete! All RAM memory slots fully sorted: [8, 12, 25, 33, 48]",
+      "memoryState": {
+        "variables": [
+          { "name": "n", "type": "int", "value": 5, "address": "0x7ffd80" },
+          { "name": "status", "type": "string", "value": "SORTED", "address": "0x7ffd84" }
+        ],
+        "array": [
+          { "index": 0, "value": 8, "address": "0x7ffe00", "state": "sorted" },
+          { "index": 1, "value": 12, "address": "0x7ffe04", "state": "sorted" },
+          { "index": 2, "value": 25, "address": "0x7ffe08", "state": "sorted" },
+          { "index": 3, "value": 33, "address": "0x7ffe0c", "state": "sorted" },
+          { "index": 4, "value": 48, "address": "0x7ffe10", "state": "sorted" }
+        ],
+        "pointers": { "done": 4 }
+      }
+    }
+  ]
+}
