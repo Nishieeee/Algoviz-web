@@ -4,41 +4,54 @@ import React from 'react';
 import { useSettings } from '@/context/SettingsContext';
 import { ThemeVariant } from '@/types/settings';
 
-const THEME_OPTIONS: {
+const IDE_THEMES: {
   id: ThemeVariant;
   name: string;
+  badge: string;
   description: string;
   colors: { bg: string; surface: string; primary: string; accent: string };
 }[] = [
   {
     id: 'wmsu',
-    name: 'WMSU College (Forest Green + Gray)',
-    description: 'Official college theme featuring Forest Green and Cool Slate Gray.',
-    colors: { bg: '#111827', surface: '#1f2937', primary: '#059669', accent: '#10b981' },
+    name: 'WMSU CS Studio',
+    badge: 'Official IDE',
+    description: 'Dark slate IDE theme with emerald execution highlights designed for WMSU CS.',
+    colors: { bg: '#0B1120', surface: '#1E293B', primary: '#059669', accent: '#10B981' },
   },
   {
     id: 'default',
-    name: 'Slate Modern',
-    description: 'Balanced dark slate theme optimized for code readability.',
-    colors: { bg: '#0f172a', surface: '#1e293b', primary: '#3b82f6', accent: '#06b6d4' },
+    name: 'JetBrains Darcula',
+    badge: 'CLion Style',
+    description: 'Classic JetBrains IDE color scheme with warm syntax and blue highlights.',
+    colors: { bg: '#1E1F22', surface: '#2B2D30', primary: '#3574F0', accent: '#56A8F5' },
   },
   {
     id: 'dark',
-    name: 'Midnight Dark',
-    description: 'High contrast dark palette with indigo accents.',
-    colors: { bg: '#09090b', surface: '#18181b', primary: '#6366f1', accent: '#8b5cf6' },
+    name: 'Neovim TokyoNight',
+    badge: 'Vim Studio',
+    description: 'High contrast TokyoNight palette optimized for terminal editor setups.',
+    colors: { bg: '#1A1B26', surface: '#24283B', primary: '#7AA2F7', accent: '#BB9AF7' },
   },
   {
     id: 'cyberpunk',
-    name: 'Cyberpunk Neon',
-    description: 'Vibrant neon cyan & magenta for dynamic focus.',
-    colors: { bg: '#0d0221', surface: '#190938', primary: '#ff007f', accent: '#00f0ff' },
+    name: 'Cyberpunk Synth',
+    badge: 'Neon Terminal',
+    description: 'Vibrant neon pink & electric cyan syntax highlighting for dynamic focus.',
+    colors: { bg: '#0D051B', surface: '#1F0D3D', primary: '#FF007F', accent: '#00F0FF' },
   },
   {
     id: 'dracula',
-    name: 'Dracula Theme',
-    description: 'Classic dark palette with soft pastel highlights.',
-    colors: { bg: '#282a36', surface: '#343746', primary: '#ff79c6', accent: '#bd93f9' },
+    name: 'Dracula Suite',
+    badge: 'Pastel IDE',
+    description: 'Classic Dracula vampire purple with pastel green and cyan tokens.',
+    colors: { bg: '#1E1F29', surface: '#282A36', primary: '#FF79C6', accent: '#BD93F9' },
+  },
+  {
+    id: 'emerald',
+    name: 'Solarized Cyber',
+    badge: 'Teal Slate',
+    description: 'Eco-teal and lime syntax theme for high legibility in low light.',
+    colors: { bg: '#041E26', surface: '#0A2D37', primary: '#2DD4BF', accent: '#84CC16' },
   },
 ];
 
@@ -50,67 +63,70 @@ export default function SettingsPage() {
   if (!isLoaded) {
     return (
       <div className="flex items-center justify-center min-h-[400px]">
-        <div className="w-8 h-8 border-4 border-[var(--primary)] border-t-transparent rounded-full animate-spin" />
+        <div className="w-6 h-6 border-2 border-[var(--primary-brand)] border-t-transparent rounded-full animate-spin" />
       </div>
     );
   }
 
   return (
-    <div className="space-y-8 max-w-4xl">
+    <div className="space-y-6 max-w-5xl mx-auto font-mono text-xs">
       {/* Header */}
-      <div>
-        <h1 className="text-2xl md:text-3xl font-extrabold tracking-tight text-[var(--text-main)]">
-          Application Settings
+      <div className="space-y-1">
+        <h1 className="text-xl md:text-2xl font-extrabold text-[var(--text-primary)] tracking-tight font-sans">
+          IDE Preferences & Environment
         </h1>
-        <p className="text-sm text-[var(--text-muted)] mt-1">
-          Customize your visualizer theme and default playback speed. Preferences are saved automatically to offline storage.
+        <p className="text-xs text-[var(--text-secondary)]">
+          Configure visualizer editor themes, step animation intervals, and offline storage settings.
         </p>
       </div>
 
-      {/* Theme Variants Section */}
-      <section className="space-y-4">
+      {/* Theme Selector */}
+      <section className="space-y-3">
         <div className="flex items-center justify-between">
-          <h2 className="text-lg font-bold text-[var(--text-main)] flex items-center gap-2">
-            <svg className="w-5 h-5 text-[var(--primary)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 73v4a2 2 0 002 2h4a2 2 0 002-2V7a2 2 0 00-2-2h-4a2 2 0 00-2 2v4a2 2 0 002 2h4" />
-            </svg>
-            UI Design Theme Variants
+          <h2 className="text-sm font-bold text-[var(--text-primary)] font-sans flex items-center gap-2">
+            <span>Editor Color Schemes</span>
+            <span className="text-[10px] px-2 py-0.5 rounded bg-[var(--bg-panel-header)] border border-[var(--border-color)] text-[var(--syntax-keyword)] capitalize">
+              Active: {settings.activeVariant}
+            </span>
           </h2>
-          <span className="text-xs px-2.5 py-1 rounded-full bg-[var(--surface-hover)] text-[var(--text-muted)] border border-[var(--border)] font-mono">
-            Active: {settings.activeVariant}
-          </span>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {THEME_OPTIONS.map((theme) => {
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          {IDE_THEMES.map((theme) => {
             const isSelected = settings.activeVariant === theme.id;
             return (
               <button
                 key={theme.id}
                 onClick={() => setTheme(theme.id)}
-                className={`p-4 rounded-xl border text-left transition-all duration-200 solid-panel flex flex-col justify-between gap-4 cursor-pointer relative overflow-hidden group ${
+                className={`p-3.5 rounded ide-panel border text-left transition-all cursor-pointer space-y-3 ${
                   isSelected
-                    ? 'border-[var(--primary)] ring-2 ring-[var(--primary)] ring-offset-2 ring-offset-[var(--background)] glow-primary'
-                    : 'border-[var(--border)] hover:border-[var(--surface-hover)] hover:scale-[1.02]'
+                    ? 'border-[var(--primary-brand)] ring-1 ring-[var(--primary-brand)] bg-[var(--bg-panel-header)]'
+                    : 'border-[var(--border-color)] hover:border-[var(--text-muted)]'
                 }`}
               >
-                {/* Header & Swatch */}
-                <div className="space-y-2">
-                  <div className="flex items-center justify-between">
-                    <span className="font-bold text-sm text-[var(--text-main)]">{theme.name}</span>
-                    {isSelected && (
-                      <span className="w-2.5 h-2.5 rounded-full bg-[var(--primary)] shadow-sm" />
-                    )}
-                  </div>
-                  <p className="text-xs text-[var(--text-muted)] leading-relaxed">{theme.description}</p>
+                <div className="flex items-center justify-between">
+                  <span className="font-bold text-xs text-[var(--text-primary)] font-sans">{theme.name}</span>
+                  <span className="text-[9px] px-1.5 py-0.5 rounded bg-[var(--bg-main)] border border-[var(--border-color)] text-[var(--text-muted)]">
+                    {theme.badge}
+                  </span>
                 </div>
 
-                {/* Swatches preview */}
-                <div className="flex items-center gap-1.5 p-2 rounded-lg bg-black/40 border border-white/5">
-                  <div className="w-6 h-6 rounded-md shadow-inner" style={{ backgroundColor: theme.colors.bg }} />
-                  <div className="w-6 h-6 rounded-md shadow-inner" style={{ backgroundColor: theme.colors.surface }} />
-                  <div className="w-6 h-6 rounded-md shadow-inner" style={{ backgroundColor: theme.colors.primary }} />
-                  <div className="w-6 h-6 rounded-md shadow-inner" style={{ backgroundColor: theme.colors.accent }} />
+                <p className="text-[11px] text-[var(--text-secondary)] leading-relaxed font-sans">{theme.description}</p>
+
+                {/* Swatch Preview Row */}
+                <div className="p-2 rounded bg-[var(--bg-editor)] border border-[var(--border-color)] flex items-center justify-between">
+                  <div className="flex items-center gap-1.5">
+                    <div className="w-4 h-4 rounded" style={{ backgroundColor: theme.colors.bg }} />
+                    <div className="w-4 h-4 rounded" style={{ backgroundColor: theme.colors.surface }} />
+                    <div className="w-4 h-4 rounded" style={{ backgroundColor: theme.colors.primary }} />
+                    <div className="w-4 h-4 rounded" style={{ backgroundColor: theme.colors.accent }} />
+                  </div>
+                  <span
+                    className="text-[9px] font-bold px-1.5 py-0.5 rounded text-white"
+                    style={{ backgroundColor: theme.colors.primary }}
+                  >
+                    SELECT
+                  </span>
                 </div>
               </button>
             );
@@ -118,52 +134,43 @@ export default function SettingsPage() {
         </div>
       </section>
 
-      {/* Playback Speed Section */}
-      <section className="p-6 rounded-2xl solid-panel border border-[var(--border)] space-y-4">
-        <h2 className="text-lg font-bold text-[var(--text-main)] flex items-center gap-2">
-          <svg className="w-5 h-5 text-[var(--primary)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
-          </svg>
-          Default Playback Speed
+      {/* Playback Speed */}
+      <section className="p-4 rounded ide-panel border border-[var(--border-color)] space-y-3">
+        <h2 className="text-sm font-bold text-[var(--text-primary)] font-sans">
+          Debugger Stepping Speed Multiplier
         </h2>
-        <p className="text-xs text-[var(--text-muted)]">
-          Adjust the step animation interval speed when visualizing algorithm execution.
+        <p className="text-[11px] text-[var(--text-secondary)] font-sans">
+          Adjust step execution interval when running automated playback.
         </p>
 
-        <div className="flex flex-wrap items-center gap-3 pt-2">
+        <div className="flex flex-wrap items-center gap-2">
           {SPEED_OPTIONS.map((speed) => {
             const isSelected = settings.playbackSpeed === speed;
             return (
               <button
                 key={speed}
                 onClick={() => setSpeed(speed)}
-                className={`px-5 py-2.5 rounded-xl font-bold text-sm transition-all duration-200 cursor-pointer ${
+                className={`px-4 py-2 rounded font-bold text-xs transition-colors cursor-pointer ${
                   isSelected
-                    ? 'bg-[var(--primary)] text-white shadow-lg glow-primary scale-105'
-                    : 'bg-[var(--surface-hover)] text-[var(--text-muted)] hover:text-[var(--text-main)] border border-[var(--border)]'
+                    ? 'bg-[var(--primary-brand)] text-white'
+                    : 'bg-[var(--bg-main)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] border border-[var(--border-color)]'
                 }`}
               >
-                {speed}x
+                {speed}x {speed === 0.5 ? '(Slow)' : speed === 1.0 ? '(Normal)' : speed === 2.0 ? '(Turbo)' : ''}
               </button>
             );
           })}
         </div>
       </section>
 
-      {/* Reset & Persistence Footer */}
-      <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-[var(--border)]">
-        <div className="flex items-center gap-2 text-xs text-[var(--text-muted)]">
-          <svg className="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7" />
-          </svg>
-          <span>Preferences stored locally (`localStorage`)</span>
-        </div>
-
+      {/* Footer Reset */}
+      <div className="flex items-center justify-between pt-3 border-t border-[var(--border-color)] text-[11px]">
+        <span className="text-[var(--text-muted)]">Preferences synced to client `localStorage`</span>
         <button
           onClick={resetSettings}
-          className="text-xs font-semibold text-rose-400 hover:text-rose-300 underline cursor-pointer transition-colors"
+          className="text-rose-400 hover:text-rose-300 font-bold underline cursor-pointer"
         >
-          Reset to default settings
+          Reset to Defaults
         </button>
       </div>
     </div>

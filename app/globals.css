@@ -1,148 +1,292 @@
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 @import "tailwindcss";
 
 @layer base {
-  /* WMSU Forest Green + Gray (College Theme) */
+  :root {
+    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'Fira Code', 'Courier New', monospace;
+  }
+
+  /* 1. WMSU IDE (Default) */
   :root,
   [data-theme="wmsu"] {
-    --background: #111827; /* Dark cool gray */
-    --surface: #1f2937;    /* Slate gray panel surface */
-    --surface-hover: #374151;
-    --border: #374151;
-    --text-main: #f9fafb;
-    --text-muted: #9ca3af;
-    --primary: #059669;    /* WMSU Forest Green */
-    --primary-hover: #047857;
-    --primary-glow: rgba(5, 150, 105, 0.3);
-    --accent: #10b981;     /* Emerald accent */
-    --accent-glow: rgba(16, 185, 129, 0.3);
+    --bg-main: #0B1120;
+    --bg-sidebar: #0F172A;
+    --bg-panel: #1E293B;
+    --bg-panel-header: #172033;
+    --bg-editor: #070D18;
+    --bg-gutter: #0D1526;
+    --border-color: #334155;
+    --border-focus: #10B981;
 
-    /* Code & Memory States */
-    --code-bg: #0b1120;
-    --line-active: rgba(5, 150, 105, 0.3);
-    --state-comparing: #f59e0b;
-    --state-swapping: #ef4444;
-    --state-sorted: #10b981;
-    --state-active: #34d399;
+    --text-primary: #F8FAFC;
+    --text-secondary: #94A3B8;
+    --text-muted: #64748B;
+
+    --syntax-keyword: #34D399;
+    --syntax-function: #60A5FA;
+    --syntax-number: #FBBF24;
+    --syntax-type: #F472B6;
+    --syntax-comment: #64748B;
+    --syntax-string: #A7F3D0;
+
+    --primary-brand: #059669;
+    --accent-brand: #10B981;
+
+    /* Debugger Execution Markers */
+    --breakpoint-bg: rgba(16, 185, 129, 0.2);
+    --breakpoint-border: #10B981;
+    --state-comparing: #F59E0B;
+    --state-swapping: #EF4444;
+    --state-sorted: #10B981;
+    --state-active: #38BDF8;
   }
 
-  [data-theme="default"] {
-    --background: #0f172a;
-    --surface: #1e293b;
-    --surface-hover: #334155;
-    --border: #334155;
-    --text-main: #f8fafc;
-    --text-muted: #94a3b8;
-    --primary: #3b82f6;
-    --primary-hover: #2563eb;
-    --primary-glow: rgba(59, 130, 246, 0.25);
-    --accent: #06b6d4;
-    --accent-glow: rgba(6, 182, 212, 0.25);
-    
-    --code-bg: #090d16;
-    --line-active: rgba(59, 130, 246, 0.2);
-    --state-comparing: #f59e0b;
-    --state-swapping: #ef4444;
-    --state-sorted: #10b981;
-    --state-active: #3b82f6;
+  /* 2. JetBrains Dark (CLion / IntelliJ Style) */
+  [data-theme="default"],
+  [data-theme="jetbrains"] {
+    --bg-main: #1E1F22;
+    --bg-sidebar: #2B2D30;
+    --bg-panel: #2B2D30;
+    --bg-panel-header: #1E1F22;
+    --bg-editor: #1E1F22;
+    --bg-gutter: #2B2D30;
+    --border-color: #393B40;
+    --border-focus: #3574F0;
+
+    --text-primary: #DFE1E5;
+    --text-secondary: #9DA0A8;
+    --text-muted: #6C707E;
+
+    --syntax-keyword: #CF8E6D;
+    --syntax-function: #56A8F5;
+    --syntax-number: #2AACB8;
+    --syntax-type: #C77DBB;
+    --syntax-comment: #7A7E85;
+    --syntax-string: #6AAB73;
+
+    --primary-brand: #3574F0;
+    --accent-brand: #56A8F5;
+
+    --breakpoint-bg: rgba(53, 116, 240, 0.25);
+    --breakpoint-border: #3574F0;
+    --state-comparing: #F59E0B;
+    --state-swapping: #E55757;
+    --state-sorted: #56A8F5;
+    --state-active: #2AACB8;
   }
 
-  [data-theme="dark"] {
-    --background: #09090b;
-    --surface: #18181b;
-    --surface-hover: #27272a;
-    --border: #27272a;
-    --text-main: #fafafa;
-    --text-muted: #a1a1aa;
-    --primary: #6366f1;
-    --primary-hover: #4f46e5;
-    --primary-glow: rgba(99, 102, 241, 0.25);
-    --accent: #8b5cf6;
-    --accent-glow: rgba(139, 92, 246, 0.25);
-    
-    --code-bg: #030712;
-    --line-active: rgba(99, 102, 241, 0.25);
-    --state-comparing: #fbbf24;
-    --state-swapping: #f87171;
-    --state-sorted: #34d399;
-    --state-active: #818cf8;
+  /* 3. Neovim TokyoNight */
+  [data-theme="dark"],
+  [data-theme="tokyonight"] {
+    --bg-main: #1A1B26;
+    --bg-sidebar: #16161E;
+    --bg-panel: #24283B;
+    --bg-panel-header: #1F2335;
+    --bg-editor: #1A1B26;
+    --bg-gutter: #16161E;
+    --border-color: #292E42;
+    --border-focus: #7AA2F7;
+
+    --text-primary: #C0CAF5;
+    --text-secondary: #A9B1D6;
+    --text-muted: #565F89;
+
+    --syntax-keyword: #BB9AF7;
+    --syntax-function: #7AA2F7;
+    --syntax-number: #FF9E64;
+    --syntax-type: #2AC3DE;
+    --syntax-comment: #565F89;
+    --syntax-string: #9ECE6A;
+
+    --primary-brand: #7AA2F7;
+    --accent-brand: #BB9AF7;
+
+    --breakpoint-bg: rgba(122, 162, 247, 0.2);
+    --breakpoint-border: #7AA2F7;
+    --state-comparing: #E0AF68;
+    --state-swapping: #F7768E;
+    --state-sorted: #9ECE6A;
+    --state-active: #7DCFFF;
   }
 
+  /* 4. Cyberpunk IDE */
   [data-theme="cyberpunk"] {
-    --background: #0d0221;
-    --surface: #190938;
-    --surface-hover: #2a1254;
-    --border: #ff007f;
-    --text-main: #00f0ff;
-    --text-muted: #b892ff;
-    --primary: #ff007f;
-    --primary-hover: #d6006b;
-    --primary-glow: rgba(255, 0, 127, 0.4);
-    --accent: #00f0ff;
-    --accent-glow: rgba(0, 240, 255, 0.4);
-    
-    --code-bg: #06010f;
-    --line-active: rgba(255, 0, 127, 0.3);
-    --state-comparing: #ffe600;
-    --state-swapping: #ff007f;
-    --state-sorted: #00ff66;
-    --state-active: #00f0ff;
+    --bg-main: #0D051B;
+    --bg-sidebar: #15092A;
+    --bg-panel: #1F0D3D;
+    --bg-panel-header: #130726;
+    --bg-editor: #090312;
+    --bg-gutter: #15092A;
+    --border-color: #4C1D95;
+    --border-focus: #FF007F;
+
+    --text-primary: #00F0FF;
+    --text-secondary: #C084FC;
+    --text-muted: #818CF8;
+
+    --syntax-keyword: #FF007F;
+    --syntax-function: #00F0FF;
+    --syntax-number: #FFE600;
+    --syntax-type: #E879F9;
+    --syntax-comment: #6B21A8;
+    --syntax-string: #00FF66;
+
+    --primary-brand: #FF007F;
+    --accent-brand: #00F0FF;
+
+    --breakpoint-bg: rgba(255, 0, 127, 0.25);
+    --breakpoint-border: #FF007F;
+    --state-comparing: #FFE600;
+    --state-swapping: #FF007F;
+    --state-sorted: #00FF66;
+    --state-active: #00F0FF;
   }
 
+  /* 5. Dracula IDE */
   [data-theme="dracula"] {
-    --background: #282a36;
-    --surface: #343746;
-    --surface-hover: #44475a;
-    --border: #6272a4;
-    --text-main: #f8f8f2;
-    --text-muted: #6272a4;
-    --primary: #ff79c6;
-    --primary-hover: #ff92d0;
-    --primary-glow: rgba(255, 121, 198, 0.3);
-    --accent: #bd93f9;
-    --accent-glow: rgba(189, 147, 249, 0.3);
-    
-    --code-bg: #1e1f29;
-    --line-active: rgba(189, 147, 249, 0.3);
-    --state-comparing: #ffb86c;
-    --state-swapping: #ff5555;
-    --state-sorted: #50fa7b;
-    --state-active: #8be9fd;
+    --bg-main: #1E1F29;
+    --bg-sidebar: #21222C;
+    --bg-panel: #282A36;
+    --bg-panel-header: #191A21;
+    --bg-editor: #1E1F29;
+    --bg-gutter: #21222C;
+    --border-color: #44475A;
+    --border-focus: #BD93F9;
+
+    --text-primary: #F8F8F2;
+    --text-secondary: #6272A4;
+    --text-muted: #44475A;
+
+    --syntax-keyword: #FF79C6;
+    --syntax-function: #50FA7B;
+    --syntax-number: #BD93F9;
+    --syntax-type: #8BE9FD;
+    --syntax-comment: #6272A4;
+    --syntax-string: #F1FA8C;
+
+    --primary-brand: #FF79C6;
+    --accent-brand: #BD93F9;
+
+    --breakpoint-bg: rgba(189, 147, 249, 0.25);
+    --breakpoint-border: #BD93F9;
+    --state-comparing: #FFB86C;
+    --state-swapping: #FF5555;
+    --state-sorted: #50FA7B;
+    --state-active: #8BE9FD;
+  }
+
+  /* 6. Emerald Cyber IDE */
+  [data-theme="emerald"] {
+    --bg-main: #041E26;
+    --bg-sidebar: #072630;
+    --bg-panel: #0A2D37;
+    --bg-panel-header: #03171E;
+    --bg-editor: #021319;
+    --bg-gutter: #072630;
+    --border-color: #165B70;
+    --border-focus: #2DD4BF;
+
+    --text-primary: #F0FDF4;
+    --text-secondary: #99F6E4;
+    --text-muted: #5EEAD4;
+
+    --syntax-keyword: #2DD4BF;
+    --syntax-function: #38BDF8;
+    --syntax-number: #FACC15;
+    --syntax-type: #84CC16;
+    --syntax-comment: #165B70;
+    --syntax-string: #4ADE80;
+
+    --primary-brand: #2DD4BF;
+    --accent-brand: #84CC16;
+
+    --breakpoint-bg: rgba(45, 212, 191, 0.25);
+    --breakpoint-border: #2DD4BF;
+    --state-comparing: #FACC15;
+    --state-swapping: #F87171;
+    --state-sorted: #4ADE80;
+    --state-active: #38BDF8;
   }
 }
 
 body {
-  background-color: var(--background);
-  color: var(--text-main);
+  font-family: var(--font-sans);
+  background-color: var(--bg-main);
+  color: var(--text-primary);
   transition: background-color 0.2s ease, color 0.2s ease;
+  min-height: 100vh;
 }
 
-/* Solid Panel (Replaced Glassmorphism) */
-.glass-panel,
-.solid-panel {
-  background-color: var(--surface);
-  border: 1px solid var(--border);
+code, pre, kbd, samp, .font-mono {
+  font-family: var(--font-mono);
 }
 
-.glow-primary {
-  box-shadow: 0 0 12px var(--primary-glow);
+/* IDE Panel Layout Styles */
+.ide-panel {
+  background-color: var(--bg-panel);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
 }
 
-.glow-accent {
-  box-shadow: 0 0 12px var(--accent-glow);
+.ide-header {
+  background-color: var(--bg-panel-header);
+  border-bottom: 1px solid var(--border-color);
 }
 
-/* Custom Scrollbar */
+.ide-editor-gutter {
+  background-color: var(--bg-gutter);
+  border-right: 1px solid var(--border-color);
+}
+
+.ide-active-line {
+  background-color: var(--breakpoint-bg);
+  border-left: 3px solid var(--breakpoint-border);
+}
+
+/* RAM Cell State Colors */
+.ram-cell {
+  background-color: var(--bg-panel);
+  border: 1px solid var(--border-color);
+  transition: all 0.2s ease;
+}
+
+.ram-cell-comparing {
+  border-color: var(--state-comparing);
+  background-color: rgba(245, 158, 11, 0.15);
+  color: var(--state-comparing);
+}
+
+.ram-cell-swapping {
+  border-color: var(--state-swapping);
+  background-color: rgba(239, 68, 68, 0.18);
+  color: var(--state-swapping);
+}
+
+.ram-cell-sorted {
+  border-color: var(--state-sorted);
+  background-color: rgba(16, 185, 129, 0.18);
+  color: var(--state-sorted);
+}
+
+.ram-cell-active {
+  border-color: var(--state-active);
+  background-color: rgba(56, 189, 248, 0.2);
+  color: var(--state-active);
+}
+
+/* Custom Scrollbar for IDE */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 6px;
+  height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: var(--background);
+  background: var(--bg-main);
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--border);
-  border-radius: 4px;
+  background: var(--border-color);
+  border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--primary);
+  background: var(--primary-brand);
 }

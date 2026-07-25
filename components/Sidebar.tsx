@@ -3,71 +3,122 @@
 import React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { useSettings } from '@/context/SettingsContext';
 
 export function Sidebar() {
   const pathname = usePathname();
+  const { settings, setTheme } = useSettings();
 
   const navItems = [
     {
-      label: 'Topics',
+      label: 'Workspace Explorer',
       href: '/',
-      icon: (
-        <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
-        </svg>
-      ),
+      icon: '📂',
     },
     {
-      label: 'Settings',
+      label: 'IDE Settings & Themes',
       href: '/settings',
-      icon: (
-        <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-        </svg>
-      ),
+      icon: '⚙️',
     },
   ];
 
   return (
-    <aside className="hidden md:flex flex-col w-64 glass-panel border-r border-[var(--border)] min-h-screen p-4 select-none">
-      {/* Brand Header */}
-      <div className="flex items-center gap-3 px-3 py-4 mb-6 border-b border-[var(--border)]">
-        <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-[var(--primary)] to-[var(--accent)] flex items-center justify-center text-white font-bold text-lg shadow-lg glow-primary">
-          W
+    <aside className="hidden md:flex flex-col w-64 ide-panel min-h-screen p-3 select-none sticky top-0 h-screen overflow-y-auto rounded-none border-r border-[var(--border-color)]">
+      {/* IDE Studio Header */}
+      <div className="flex items-center gap-2.5 px-2 py-3 mb-3 border-b border-[var(--border-color)]">
+        <div className="w-8 h-8 rounded bg-[var(--primary-brand)] text-white font-mono font-bold flex items-center justify-center text-sm shadow">
+          C++
         </div>
         <div>
-          <h1 className="font-extrabold text-base tracking-tight text-[var(--text-main)]">WMSU Algoviz</h1>
-          <p className="text-xs text-[var(--text-muted)] font-medium">C++ Visualizer</p>
+          <h1 className="font-extrabold text-sm tracking-tight text-[var(--text-primary)] leading-none">
+            WMSU Algoviz
+          </h1>
+          <p className="text-[10px] text-[var(--text-muted)] font-mono mt-1">C++ Execution Workbench</p>
         </div>
       </div>
 
-      {/* Nav Links */}
-      <nav className="flex-1 space-y-1.5">
+      {/* Explorer Navigation Tree */}
+      <nav className="flex-1 space-y-1">
+        <span className="px-2 text-[10px] font-bold text-[var(--text-muted)] uppercase tracking-wider block mb-1">
+          PROJECT EXPLORER
+        </span>
+
         {navItems.map((item) => {
           const isActive = pathname === item.href || (item.href !== '/' && pathname?.startsWith(item.href));
           return (
             <Link
               key={item.href}
               href={item.href}
-              className={`flex items-center gap-3 px-4 py-3 rounded-xl font-semibold text-sm transition-all duration-200 ${
+              className={`flex items-center justify-between px-3 py-2 rounded font-mono text-xs transition-colors duration-150 cursor-pointer ${
                 isActive
-                  ? 'bg-[var(--primary)] text-white shadow-md glow-primary'
-                  : 'text-[var(--text-muted)] hover:text-[var(--text-main)] hover:bg-[var(--surface-hover)]'
+                  ? 'bg-[var(--bg-panel-header)] text-[var(--text-primary)] font-bold border-l-2 border-[var(--primary-brand)]'
+                  : 'text-[var(--text-secondary)] hover:bg-[var(--bg-panel-header)] hover:text-[var(--text-primary)]'
               }`}
             >
-              {item.icon}
-              <span>{item.label}</span>
+              <div className="flex items-center gap-2">
+                <span>{item.icon}</span>
+                <span>{item.label}</span>
+              </div>
+              {isActive && <span className="w-1.5 h-1.5 rounded-full bg-[var(--primary-brand)]" />}
             </Link>
           );
         })}
+
+        {/* Tree Directory Highlights */}
+        <div className="pt-3 space-y-1 font-mono text-[11px] text-[var(--text-muted)] px-2">
+          <span className="text-[10px] font-bold text-[var(--text-muted)] uppercase block mb-1">C++ MODULE TREE</span>
+          <div className="pl-2 border-l border-[var(--border-color)] space-y-1">
+            <div className="text-[var(--text-secondary)]">📁 01_foundations</div>
+            <div className="pl-3 text-[var(--text-muted)]">📄 variables.cpp</div>
+            <div className="text-[var(--text-secondary)]">📁 02_data_structures</div>
+            <div className="pl-3 text-[var(--text-muted)]">📄 array_mem.cpp</div>
+            <div className="text-[var(--text-secondary)]">📁 03_algorithms</div>
+            <div className="pl-3 text-[var(--syntax-keyword)] font-semibold">📄 bubble_sort.cpp</div>
+            <div className="pl-3 text-[var(--text-muted)]">📄 selection_sort.cpp</div>
+          </div>
+        </div>
       </nav>
 
-      {/* Offline Status Footer */}
-      <div className="mt-auto pt-4 border-t border-[var(--border)] px-3">
-        <div className="flex items-center gap-2 text-xs text-[var(--text-muted)] font-medium">
-          <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-          <span>100% Offline Ready</span>
+      {/* Footer IDE Status */}
+      <div className="pt-3 border-t border-[var(--border-color)] space-y-2 px-1 text-[11px] font-mono">
+        <div className="flex items-center justify-between">
+          <span className="text-[var(--text-muted)] text-[10px]">THEME:</span>
+          <span className="text-[var(--syntax-keyword)] font-bold text-[10px] capitalize">{settings.activeVariant}</span>
+        </div>
+
+        <div className="grid grid-cols-6 gap-1">
+          {(['wmsu', 'default', 'dark', 'cyberpunk', 'dracula', 'emerald'] as const).map((variant) => (
+            <button
+              key={variant}
+              onClick={() => setTheme(variant)}
+              title={`Switch to ${variant}`}
+              className={`h-4 rounded border transition-transform cursor-pointer ${
+                settings.activeVariant === variant ? 'ring-1 ring-white scale-110' : 'opacity-70 hover:opacity-100'
+              }`}
+              style={{
+                backgroundColor:
+                  variant === 'wmsu'
+                    ? '#059669'
+                    : variant === 'default'
+                    ? '#3574f0'
+                    : variant === 'dark'
+                    ? '#7aa2f7'
+                    : variant === 'cyberpunk'
+                    ? '#ff007f'
+                    : variant === 'dracula'
+                    ? '#ff79c6'
+                    : '#2dd4bf',
+              }}
+            />
+          ))}
+        </div>
+
+        <div className="flex items-center justify-between text-[10px] text-[var(--text-muted)] pt-1">
+          <span className="flex items-center gap-1">
+            <span className="w-2 h-2 rounded-full bg-emerald-400 inline-block" />
+            100% Offline
+          </span>
+          <span>v1.0.0</span>
         </div>
       </div>
     </aside>
