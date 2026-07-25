@@ -4,13 +4,13 @@
   "title": "Selection Sort Algorithm",
   "category": "algorithms",
   "difficulty": "intermediate",
-  "summary": "Track minimum element pointers and lock sorted positions step-by-step.",
+  "summary": "Track minimum element pointers and lock sorted positions step-by-step with zero skipped frames.",
   "codeSnippet": "void selectionSort(int arr[], int n) {\n    for (int i = 0; i < n - 1; i++) {\n        int minIdx = i;\n        for (int j = i + 1; j < n; j++) {\n            if (arr[j] < arr[minIdx]) minIdx = j;\n        }\n        std::swap(arr[i], arr[minIdx]);\n    }\n}",
   "frames": [
     {
       "id": "frame_1",
       "activeLine": 3,
-      "description": "Set minIdx = 0, assuming arr[0] (64) is the current minimum in subarray",
+      "description": "Pass 1 (i=0): Initialized minIdx = 0. Assuming arr[0] (64) is current minimum in subarray",
       "memoryState": {
         "variables": [
           { "name": "i", "type": "int", "value": 0, "address": "0x7ffd80" },
@@ -29,10 +29,71 @@
     {
       "id": "frame_2",
       "activeLine": 5,
-      "description": "Found smaller element arr[4] (11) < arr[minIdx] (64). Updated minIdx pointer to index 4 [0x7ffe10]",
+      "description": "Pass 1 (j=1): Comparing arr[1] (25) < arr[minIdx] (64) -> TRUE. Updating minIdx = 1",
       "memoryState": {
         "variables": [
           { "name": "i", "type": "int", "value": 0, "address": "0x7ffd80" },
+          { "name": "j", "type": "int", "value": 1, "address": "0x7ffd88" },
+          { "name": "minIdx", "type": "int", "value": 1, "address": "0x7ffd84", "highlighted": true }
+        ],
+        "array": [
+          { "index": 0, "value": 64, "address": "0x7ffe00", "state": "default" },
+          { "index": 1, "value": 25, "address": "0x7ffe04", "state": "active" },
+          { "index": 2, "value": 12, "address": "0x7ffe08", "state": "default" },
+          { "index": 3, "value": 22, "address": "0x7ffe0c", "state": "default" },
+          { "index": 4, "value": 11, "address": "0x7ffe10", "state": "default" }
+        ],
+        "pointers": { "i": 0, "j": 1, "minIdx": 1 }
+      }
+    },
+    {
+      "id": "frame_3",
+      "activeLine": 5,
+      "description": "Pass 1 (j=2): Comparing arr[2] (12) < arr[minIdx] (25) -> TRUE. Updating minIdx = 2",
+      "memoryState": {
+        "variables": [
+          { "name": "i", "type": "int", "value": 0, "address": "0x7ffd80" },
+          { "name": "j", "type": "int", "value": 2, "address": "0x7ffd88" },
+          { "name": "minIdx", "type": "int", "value": 2, "address": "0x7ffd84", "highlighted": true }
+        ],
+        "array": [
+          { "index": 0, "value": 64, "address": "0x7ffe00", "state": "default" },
+          { "index": 1, "value": 25, "address": "0x7ffe04", "state": "default" },
+          { "index": 2, "value": 12, "address": "0x7ffe08", "state": "active" },
+          { "index": 3, "value": 22, "address": "0x7ffe0c", "state": "default" },
+          { "index": 4, "value": 11, "address": "0x7ffe10", "state": "default" }
+        ],
+        "pointers": { "i": 0, "j": 2, "minIdx": 2 }
+      }
+    },
+    {
+      "id": "frame_4",
+      "activeLine": 5,
+      "description": "Pass 1 (j=3): Comparing arr[3] (22) < arr[minIdx] (12) -> FALSE. minIdx remains 2",
+      "memoryState": {
+        "variables": [
+          { "name": "i", "type": "int", "value": 0, "address": "0x7ffd80" },
+          { "name": "j", "type": "int", "value": 3, "address": "0x7ffd88" },
+          { "name": "minIdx", "type": "int", "value": 2, "address": "0x7ffd84" }
+        ],
+        "array": [
+          { "index": 0, "value": 64, "address": "0x7ffe00", "state": "default" },
+          { "index": 1, "value": 25, "address": "0x7ffe04", "state": "default" },
+          { "index": 2, "value": 12, "address": "0x7ffe08", "state": "comparing" },
+          { "index": 3, "value": 22, "address": "0x7ffe0c", "state": "comparing" },
+          { "index": 4, "value": 11, "address": "0x7ffe10", "state": "default" }
+        ],
+        "pointers": { "i": 0, "j": 3, "minIdx": 2 }
+      }
+    },
+    {
+      "id": "frame_5",
+      "activeLine": 5,
+      "description": "Pass 1 (j=4): Comparing arr[4] (11) < arr[minIdx] (12) -> TRUE. Updating minIdx = 4",
+      "memoryState": {
+        "variables": [
+          { "name": "i", "type": "int", "value": 0, "address": "0x7ffd80" },
+          { "name": "j", "type": "int", "value": 4, "address": "0x7ffd88" },
           { "name": "minIdx", "type": "int", "value": 4, "address": "0x7ffd84", "highlighted": true }
         ],
         "array": [
@@ -42,13 +103,13 @@
           { "index": 3, "value": 22, "address": "0x7ffe0c", "state": "default" },
           { "index": 4, "value": 11, "address": "0x7ffe10", "state": "active" }
         ],
-        "pointers": { "i": 0, "minIdx": 4 }
+        "pointers": { "i": 0, "j": 4, "minIdx": 4 }
       }
     },
     {
-      "id": "frame_3",
+      "id": "frame_6",
       "activeLine": 7,
-      "description": "Swapped minimum element arr[minIdx] (11) with arr[i] (64). Lock element 11 at index 0.",
+      "description": "Pass 1 Swap: Executing std::swap(arr[0], arr[4]) (64 <-> 11) -> Array: [11, 25, 12, 22, 64]. Element 11 locked at index 0",
       "memoryState": {
         "variables": [
           { "name": "i", "type": "int", "value": 0, "address": "0x7ffd80" },
@@ -59,9 +120,163 @@
           { "index": 1, "value": 25, "address": "0x7ffe04", "state": "default" },
           { "index": 2, "value": 12, "address": "0x7ffe08", "state": "default" },
           { "index": 3, "value": 22, "address": "0x7ffe0c", "state": "default" },
-          { "index": 4, "value": 64, "address": "0x7ffe10", "state": "default" }
+          { "index": 4, "value": 64, "address": "0x7ffe10", "state": "swapping" }
         ],
         "pointers": { "i": 0, "minIdx": 4 }
+      }
+    },
+    {
+      "id": "frame_7",
+      "activeLine": 3,
+      "description": "Pass 2 (i=1): Initialized minIdx = 1. Assuming arr[1] (25) is current minimum in unsorted subarray",
+      "memoryState": {
+        "variables": [
+          { "name": "i", "type": "int", "value": 1, "address": "0x7ffd80" },
+          { "name": "minIdx", "type": "int", "value": 1, "address": "0x7ffd84", "highlighted": true }
+        ],
+        "array": [
+          { "index": 0, "value": 11, "address": "0x7ffe00", "state": "sorted" },
+          { "index": 1, "value": 25, "address": "0x7ffe04", "state": "active" },
+          { "index": 2, "value": 12, "address": "0x7ffe08", "state": "default" },
+          { "index": 3, "value": 22, "address": "0x7ffe0c", "state": "default" },
+          { "index": 4, "value": 64, "address": "0x7ffe10", "state": "default" }
+        ],
+        "pointers": { "i": 1, "minIdx": 1 }
+      }
+    },
+    {
+      "id": "frame_8",
+      "activeLine": 5,
+      "description": "Pass 2 (j=2): Comparing arr[2] (12) < arr[minIdx] (25) -> TRUE. Updating minIdx = 2",
+      "memoryState": {
+        "variables": [
+          { "name": "i", "type": "int", "value": 1, "address": "0x7ffd80" },
+          { "name": "j", "type": "int", "value": 2, "address": "0x7ffd88" },
+          { "name": "minIdx", "type": "int", "value": 2, "address": "0x7ffd84", "highlighted": true }
+        ],
+        "array": [
+          { "index": 0, "value": 11, "address": "0x7ffe00", "state": "sorted" },
+          { "index": 1, "value": 25, "address": "0x7ffe04", "state": "default" },
+          { "index": 2, "value": 12, "address": "0x7ffe08", "state": "active" },
+          { "index": 3, "value": 22, "address": "0x7ffe0c", "state": "default" },
+          { "index": 4, "value": 64, "address": "0x7ffe10", "state": "default" }
+        ],
+        "pointers": { "i": 1, "j": 2, "minIdx": 2 }
+      }
+    },
+    {
+      "id": "frame_9",
+      "activeLine": 5,
+      "description": "Pass 2 (j=3): Comparing arr[3] (22) < arr[minIdx] (12) -> FALSE. minIdx remains 2",
+      "memoryState": {
+        "variables": [
+          { "name": "i", "type": "int", "value": 1, "address": "0x7ffd80" },
+          { "name": "j", "type": "int", "value": 3, "address": "0x7ffd88" },
+          { "name": "minIdx", "type": "int", "value": 2, "address": "0x7ffd84" }
+        ],
+        "array": [
+          { "index": 0, "value": 11, "address": "0x7ffe00", "state": "sorted" },
+          { "index": 1, "value": 25, "address": "0x7ffe04", "state": "default" },
+          { "index": 2, "value": 12, "address": "0x7ffe08", "state": "comparing" },
+          { "index": 3, "value": 22, "address": "0x7ffe0c", "state": "comparing" },
+          { "index": 4, "value": 64, "address": "0x7ffe10", "state": "default" }
+        ],
+        "pointers": { "i": 1, "j": 3, "minIdx": 2 }
+      }
+    },
+    {
+      "id": "frame_10",
+      "activeLine": 7,
+      "description": "Pass 2 Swap: Executing std::swap(arr[1], arr[2]) (25 <-> 12) -> Array: [11, 12, 25, 22, 64]. Element 12 locked at index 1",
+      "memoryState": {
+        "variables": [
+          { "name": "i", "type": "int", "value": 1, "address": "0x7ffd80" },
+          { "name": "minIdx", "type": "int", "value": 2, "address": "0x7ffd84" }
+        ],
+        "array": [
+          { "index": 0, "value": 11, "address": "0x7ffe00", "state": "sorted" },
+          { "index": 1, "value": 12, "address": "0x7ffe04", "state": "sorted" },
+          { "index": 2, "value": 25, "address": "0x7ffe08", "state": "swapping" },
+          { "index": 3, "value": 22, "address": "0x7ffe0c", "state": "default" },
+          { "index": 4, "value": 64, "address": "0x7ffe10", "state": "default" }
+        ],
+        "pointers": { "i": 1, "minIdx": 2 }
+      }
+    },
+    {
+      "id": "frame_11",
+      "activeLine": 3,
+      "description": "Pass 3 (i=2): Initialized minIdx = 2. Assuming arr[2] (25) is minimum in unsorted subarray",
+      "memoryState": {
+        "variables": [
+          { "name": "i", "type": "int", "value": 2, "address": "0x7ffd80" },
+          { "name": "minIdx", "type": "int", "value": 2, "address": "0x7ffd84", "highlighted": true }
+        ],
+        "array": [
+          { "index": 0, "value": 11, "address": "0x7ffe00", "state": "sorted" },
+          { "index": 1, "value": 12, "address": "0x7ffe04", "state": "sorted" },
+          { "index": 2, "value": 25, "address": "0x7ffe08", "state": "active" },
+          { "index": 3, "value": 22, "address": "0x7ffe0c", "state": "default" },
+          { "index": 4, "value": 64, "address": "0x7ffe10", "state": "default" }
+        ],
+        "pointers": { "i": 2, "minIdx": 2 }
+      }
+    },
+    {
+      "id": "frame_12",
+      "activeLine": 5,
+      "description": "Pass 3 (j=3): Comparing arr[3] (22) < arr[minIdx] (25) -> TRUE. Updating minIdx = 3",
+      "memoryState": {
+        "variables": [
+          { "name": "i", "type": "int", "value": 2, "address": "0x7ffd80" },
+          { "name": "j", "type": "int", "value": 3, "address": "0x7ffd88" },
+          { "name": "minIdx", "type": "int", "value": 3, "address": "0x7ffd84", "highlighted": true }
+        ],
+        "array": [
+          { "index": 0, "value": 11, "address": "0x7ffe00", "state": "sorted" },
+          { "index": 1, "value": 12, "address": "0x7ffe04", "state": "sorted" },
+          { "index": 2, "value": 25, "address": "0x7ffe08", "state": "default" },
+          { "index": 3, "value": 22, "address": "0x7ffe0c", "state": "active" },
+          { "index": 4, "value": 64, "address": "0x7ffe10", "state": "default" }
+        ],
+        "pointers": { "i": 2, "j": 3, "minIdx": 3 }
+      }
+    },
+    {
+      "id": "frame_13",
+      "activeLine": 7,
+      "description": "Pass 3 Swap: Executing std::swap(arr[2], arr[3]) (25 <-> 22) -> Array: [11, 12, 22, 25, 64]. Element 22 locked at index 2",
+      "memoryState": {
+        "variables": [
+          { "name": "i", "type": "int", "value": 2, "address": "0x7ffd80" },
+          { "name": "minIdx", "type": "int", "value": 3, "address": "0x7ffd84" }
+        ],
+        "array": [
+          { "index": 0, "value": 11, "address": "0x7ffe00", "state": "sorted" },
+          { "index": 1, "value": 12, "address": "0x7ffe04", "state": "sorted" },
+          { "index": 2, "value": 22, "address": "0x7ffe08", "state": "sorted" },
+          { "index": 3, "value": 25, "address": "0x7ffe0c", "state": "swapping" },
+          { "index": 4, "value": 64, "address": "0x7ffe10", "state": "default" }
+        ],
+        "pointers": { "i": 2, "minIdx": 3 }
+      }
+    },
+    {
+      "id": "frame_14",
+      "activeLine": 9,
+      "description": "Selection Sort complete! All RAM memory slots fully sorted: [11, 12, 22, 25, 64]",
+      "memoryState": {
+        "variables": [
+          { "name": "status", "type": "string", "value": "SORTED", "address": "0x7ffd80" }
+        ],
+        "array": [
+          { "index": 0, "value": 11, "address": "0x7ffe00", "state": "sorted" },
+          { "index": 1, "value": 12, "address": "0x7ffe04", "state": "sorted" },
+          { "index": 2, "value": 22, "address": "0x7ffe08", "state": "sorted" },
+          { "index": 3, "value": 25, "address": "0x7ffe0c", "state": "sorted" },
+          { "index": 4, "value": 64, "address": "0x7ffe10", "state": "sorted" }
+        ],
+        "pointers": { "done": 4 }
       }
     }
   ]

@@ -1,14 +1,21 @@
 'use client';
 
-import React from 'react';
+import React, { useState } from 'react';
 import { SettingsProvider } from '@/context/SettingsContext';
 import { Sidebar } from './Sidebar';
 import { BottomNav } from './BottomNav';
+import { IdeBootSplash } from './ui/IdeBootSplash';
+import { IdeShortcutModal } from './ui/IdeShortcutModal';
 
 export function AppShell({ children }: { children: React.ReactNode }) {
+  const [isShortcutModalOpen, setIsShortcutModalOpen] = useState(false);
+
   return (
     <SettingsProvider>
       <div className="flex min-h-screen bg-[var(--bg-main)] text-[var(--text-primary)] transition-colors duration-200">
+        {/* First-Visit IDE Compiler Boot Splash Intro */}
+        <IdeBootSplash />
+
         {/* Desktop Sidebar */}
         <Sidebar />
 
@@ -27,7 +34,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 <span className="hover:text-[var(--text-primary)] cursor-pointer">Edit</span>
                 <span className="hover:text-[var(--text-primary)] cursor-pointer">View</span>
                 <span className="text-[var(--syntax-keyword)] font-bold cursor-pointer">Run (Visualizer)</span>
-                <span className="hover:text-[var(--text-primary)] cursor-pointer">Help</span>
+                <button
+                  onClick={() => setIsShortcutModalOpen(true)}
+                  className="hover:text-[var(--text-primary)] cursor-pointer font-mono text-[11px]"
+                >
+                  Help (?)
+                </button>
               </nav>
             </div>
 
@@ -46,6 +58,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
         {/* Mobile Bottom Navigation */}
         <BottomNav />
+
+        {/* Global Keyboard Shortcut Modal */}
+        <IdeShortcutModal isOpen={isShortcutModalOpen} onClose={() => setIsShortcutModalOpen(false)} />
       </div>
     </SettingsProvider>
   );

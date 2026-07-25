@@ -4,13 +4,30 @@
   "title": "Array Traversal & Memory Layout",
   "category": "data_structures",
   "difficulty": "beginner",
-  "summary": "Visualize contiguous RAM address offsets, index pointers, and loop iterations.",
+  "summary": "Visualize contiguous RAM address offsets, index pointers, and loop iterations step-by-step.",
   "codeSnippet": "void traverseArray(int arr[], int n) {\n    for (int i = 0; i < n; i++) {\n        std::cout << arr[i] << \" \";\n    }\n}",
   "frames": [
     {
       "id": "frame_1",
+      "activeLine": 1,
+      "description": "Function call traverseArray(arr, n=5). Contiguous array memory allocated at 0x7ffe00 [5 × 4 bytes]",
+      "memoryState": {
+        "variables": [
+          { "name": "n", "type": "int", "value": 5, "address": "0x7ffd80" }
+        ],
+        "array": [
+          { "index": 0, "value": 10, "address": "0x7ffe00", "state": "default" },
+          { "index": 1, "value": 20, "address": "0x7ffe04", "state": "default" },
+          { "index": 2, "value": 30, "address": "0x7ffe08", "state": "default" },
+          { "index": 3, "value": 40, "address": "0x7ffe0c", "state": "default" },
+          { "index": 4, "value": 50, "address": "0x7ffe10", "state": "default" }
+        ]
+      }
+    },
+    {
+      "id": "frame_2",
       "activeLine": 2,
-      "description": "Initialized loop index pointer i = 0 pointing to array index [0] at memory address 0x7ffe00",
+      "description": "Loop Iteration 1: Initialized i = 0. Checking condition (0 < 5) -> TRUE. Index pointer i points to arr[0] at 0x7ffe00",
       "memoryState": {
         "variables": [
           { "name": "n", "type": "int", "value": 5, "address": "0x7ffd80" },
@@ -27,9 +44,9 @@
       }
     },
     {
-      "id": "frame_2",
+      "id": "frame_3",
       "activeLine": 3,
-      "description": "Accessed and output element arr[0] = 10 from memory address 0x7ffe00",
+      "description": "Executing std::cout << arr[0]. Read value 10 from memory address 0x7ffe00",
       "memoryState": {
         "variables": [
           { "name": "n", "type": "int", "value": 5, "address": "0x7ffd80" },
@@ -46,9 +63,9 @@
       }
     },
     {
-      "id": "frame_3",
+      "id": "frame_4",
       "activeLine": 2,
-      "description": "Incremented i to 1 (+4 bytes offset to 0x7ffe04)",
+      "description": "Loop Iteration 2: Incremented i++ to 1 (+4 bytes RAM offset to 0x7ffe04). Condition (1 < 5) -> TRUE",
       "memoryState": {
         "variables": [
           { "name": "n", "type": "int", "value": 5, "address": "0x7ffd80" },
@@ -65,9 +82,28 @@
       }
     },
     {
-      "id": "frame_4",
+      "id": "frame_5",
+      "activeLine": 3,
+      "description": "Executing std::cout << arr[1]. Read value 20 from memory address 0x7ffe04",
+      "memoryState": {
+        "variables": [
+          { "name": "n", "type": "int", "value": 5, "address": "0x7ffd80" },
+          { "name": "i", "type": "int", "value": 1, "address": "0x7ffd84" }
+        ],
+        "array": [
+          { "index": 0, "value": 10, "address": "0x7ffe00", "state": "sorted" },
+          { "index": 1, "value": 20, "address": "0x7ffe04", "state": "sorted" },
+          { "index": 2, "value": 30, "address": "0x7ffe08", "state": "default" },
+          { "index": 3, "value": 40, "address": "0x7ffe0c", "state": "default" },
+          { "index": 4, "value": 50, "address": "0x7ffe10", "state": "default" }
+        ],
+        "pointers": { "i": 1 }
+      }
+    },
+    {
+      "id": "frame_6",
       "activeLine": 2,
-      "description": "Incremented i to 2 (+4 bytes offset to 0x7ffe08)",
+      "description": "Loop Iteration 3: Incremented i++ to 2 (+4 bytes RAM offset to 0x7ffe08). Condition (2 < 5) -> TRUE",
       "memoryState": {
         "variables": [
           { "name": "n", "type": "int", "value": 5, "address": "0x7ffd80" },
@@ -84,9 +120,104 @@
       }
     },
     {
-      "id": "frame_5",
+      "id": "frame_7",
+      "activeLine": 3,
+      "description": "Executing std::cout << arr[2]. Read value 30 from memory address 0x7ffe08",
+      "memoryState": {
+        "variables": [
+          { "name": "n", "type": "int", "value": 5, "address": "0x7ffd80" },
+          { "name": "i", "type": "int", "value": 2, "address": "0x7ffd84" }
+        ],
+        "array": [
+          { "index": 0, "value": 10, "address": "0x7ffe00", "state": "sorted" },
+          { "index": 1, "value": 20, "address": "0x7ffe04", "state": "sorted" },
+          { "index": 2, "value": 30, "address": "0x7ffe08", "state": "sorted" },
+          { "index": 3, "value": 40, "address": "0x7ffe0c", "state": "default" },
+          { "index": 4, "value": 50, "address": "0x7ffe10", "state": "default" }
+        ],
+        "pointers": { "i": 2 }
+      }
+    },
+    {
+      "id": "frame_8",
       "activeLine": 2,
-      "description": "Completed loop iteration across all 5 contiguous array memory slots",
+      "description": "Loop Iteration 4: Incremented i++ to 3 (+4 bytes RAM offset to 0x7ffe0c). Condition (3 < 5) -> TRUE",
+      "memoryState": {
+        "variables": [
+          { "name": "n", "type": "int", "value": 5, "address": "0x7ffd80" },
+          { "name": "i", "type": "int", "value": 3, "address": "0x7ffd84", "highlighted": true }
+        ],
+        "array": [
+          { "index": 0, "value": 10, "address": "0x7ffe00", "state": "sorted" },
+          { "index": 1, "value": 20, "address": "0x7ffe04", "state": "sorted" },
+          { "index": 2, "value": 30, "address": "0x7ffe08", "state": "sorted" },
+          { "index": 3, "value": 40, "address": "0x7ffe0c", "state": "active" },
+          { "index": 4, "value": 50, "address": "0x7ffe10", "state": "default" }
+        ],
+        "pointers": { "i": 3 }
+      }
+    },
+    {
+      "id": "frame_9",
+      "activeLine": 3,
+      "description": "Executing std::cout << arr[3]. Read value 40 from memory address 0x7ffe0c",
+      "memoryState": {
+        "variables": [
+          { "name": "n", "type": "int", "value": 5, "address": "0x7ffd80" },
+          { "name": "i", "type": "int", "value": 3, "address": "0x7ffd84" }
+        ],
+        "array": [
+          { "index": 0, "value": 10, "address": "0x7ffe00", "state": "sorted" },
+          { "index": 1, "value": 20, "address": "0x7ffe04", "state": "sorted" },
+          { "index": 2, "value": 30, "address": "0x7ffe08", "state": "sorted" },
+          { "index": 3, "value": 40, "address": "0x7ffe0c", "state": "sorted" },
+          { "index": 4, "value": 50, "address": "0x7ffe10", "state": "default" }
+        ],
+        "pointers": { "i": 3 }
+      }
+    },
+    {
+      "id": "frame_10",
+      "activeLine": 2,
+      "description": "Loop Iteration 5: Incremented i++ to 4 (+4 bytes RAM offset to 0x7ffe10). Condition (4 < 5) -> TRUE",
+      "memoryState": {
+        "variables": [
+          { "name": "n", "type": "int", "value": 5, "address": "0x7ffd80" },
+          { "name": "i", "type": "int", "value": 4, "address": "0x7ffd84", "highlighted": true }
+        ],
+        "array": [
+          { "index": 0, "value": 10, "address": "0x7ffe00", "state": "sorted" },
+          { "index": 1, "value": 20, "address": "0x7ffe04", "state": "sorted" },
+          { "index": 2, "value": 30, "address": "0x7ffe08", "state": "sorted" },
+          { "index": 3, "value": 40, "address": "0x7ffe0c", "state": "sorted" },
+          { "index": 4, "value": 50, "address": "0x7ffe10", "state": "active" }
+        ],
+        "pointers": { "i": 4 }
+      }
+    },
+    {
+      "id": "frame_11",
+      "activeLine": 3,
+      "description": "Executing std::cout << arr[4]. Read value 50 from memory address 0x7ffe10",
+      "memoryState": {
+        "variables": [
+          { "name": "n", "type": "int", "value": 5, "address": "0x7ffd80" },
+          { "name": "i", "type": "int", "value": 4, "address": "0x7ffd84" }
+        ],
+        "array": [
+          { "index": 0, "value": 10, "address": "0x7ffe00", "state": "sorted" },
+          { "index": 1, "value": 20, "address": "0x7ffe04", "state": "sorted" },
+          { "index": 2, "value": 30, "address": "0x7ffe08", "state": "sorted" },
+          { "index": 3, "value": 40, "address": "0x7ffe0c", "state": "sorted" },
+          { "index": 4, "value": 50, "address": "0x7ffe10", "state": "sorted" }
+        ],
+        "pointers": { "i": 4 }
+      }
+    },
+    {
+      "id": "frame_12",
+      "activeLine": 2,
+      "description": "Incremented i++ to 5. Condition (5 < 5) -> FALSE. Exiting for loop. Array traversal complete!",
       "memoryState": {
         "variables": [
           { "name": "n", "type": "int", "value": 5, "address": "0x7ffd80" },
@@ -99,7 +230,7 @@
           { "index": 3, "value": 40, "address": "0x7ffe0c", "state": "sorted" },
           { "index": 4, "value": 50, "address": "0x7ffe10", "state": "sorted" }
         ],
-        "pointers": { "i": 5 }
+        "pointers": { "done": 4 }
       }
     }
   ]

@@ -4,13 +4,21 @@
   "title": "Variables & Value Swapping",
   "category": "foundations",
   "difficulty": "beginner",
-  "summary": "Understand C++ variable memory allocation, temp registers, and value swapping.",
+  "summary": "Understand C++ variable memory allocation, temp registers, and value swapping step-by-step.",
   "codeSnippet": "void swapValues() {\n    int a = 15;\n    int b = 42;\n    int temp = a;\n    a = b;\n    b = temp;\n}",
   "frames": [
     {
       "id": "frame_1",
+      "activeLine": 1,
+      "description": "Entering function swapValues(). Preparing stack frame at address 0x7ffd80",
+      "memoryState": {
+        "variables": []
+      }
+    },
+    {
+      "id": "frame_2",
       "activeLine": 2,
-      "description": "Allocated variable 'a' in RAM memory at address 0x7ffd80 with value 15",
+      "description": "Line 2: int a = 15; Allocated 4 bytes in RAM at address 0x7ffd80 with initial value 15",
       "memoryState": {
         "variables": [
           { "name": "a", "type": "int", "value": 15, "address": "0x7ffd80", "highlighted": true }
@@ -18,9 +26,9 @@
       }
     },
     {
-      "id": "frame_2",
+      "id": "frame_3",
       "activeLine": 3,
-      "description": "Allocated variable 'b' in RAM memory at address 0x7ffd84 with value 42",
+      "description": "Line 3: int b = 42; Allocated 4 bytes in RAM at address 0x7ffd84 with initial value 42",
       "memoryState": {
         "variables": [
           { "name": "a", "type": "int", "value": 15, "address": "0x7ffd80", "highlighted": false },
@@ -29,9 +37,9 @@
       }
     },
     {
-      "id": "frame_3",
+      "id": "frame_4",
       "activeLine": 4,
-      "description": "Copied value of 'a' (15) into temporary storage variable 'temp' [0x7ffd88]",
+      "description": "Line 4: int temp = a; Reading value 15 from variable 'a' [0x7ffd80] and storing into 'temp' [0x7ffd88]",
       "memoryState": {
         "variables": [
           { "name": "a", "type": "int", "value": 15, "address": "0x7ffd80", "highlighted": false },
@@ -41,9 +49,9 @@
       }
     },
     {
-      "id": "frame_4",
+      "id": "frame_5",
       "activeLine": 5,
-      "description": "Overwrote variable 'a' [0x7ffd80] with the value of 'b' (42)",
+      "description": "Line 5: a = b; Reading value 42 from variable 'b' [0x7ffd84] and overwriting variable 'a' [0x7ffd80]",
       "memoryState": {
         "variables": [
           { "name": "a", "type": "int", "value": 42, "address": "0x7ffd80", "highlighted": true },
@@ -53,14 +61,25 @@
       }
     },
     {
-      "id": "frame_5",
+      "id": "frame_6",
       "activeLine": 6,
-      "description": "Overwrote variable 'b' [0x7ffd84] with value from 'temp' (15). Swap completed!",
+      "description": "Line 6: b = temp; Reading stored value 15 from 'temp' [0x7ffd88] and overwriting variable 'b' [0x7ffd84]. Swap completed!",
       "memoryState": {
         "variables": [
           { "name": "a", "type": "int", "value": 42, "address": "0x7ffd80", "highlighted": false },
           { "name": "b", "type": "int", "value": 15, "address": "0x7ffd84", "highlighted": true },
           { "name": "temp", "type": "int", "value": 15, "address": "0x7ffd88", "highlighted": false }
+        ]
+      }
+    },
+    {
+      "id": "frame_7",
+      "activeLine": 7,
+      "description": "Exiting function swapValues(). Final state in RAM: a = 42, b = 15",
+      "memoryState": {
+        "variables": [
+          { "name": "a", "type": "int", "value": 42, "address": "0x7ffd80", "highlighted": false },
+          { "name": "b", "type": "int", "value": 15, "address": "0x7ffd84", "highlighted": false }
         ]
       }
     }
