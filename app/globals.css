@@ -1,7 +1,30 @@
 @import "tailwindcss";
 
 @layer base {
+  /* WMSU Forest Green + Gray (College Theme) */
   :root,
+  [data-theme="wmsu"] {
+    --background: #111827; /* Dark cool gray */
+    --surface: #1f2937;    /* Slate gray panel surface */
+    --surface-hover: #374151;
+    --border: #374151;
+    --text-main: #f9fafb;
+    --text-muted: #9ca3af;
+    --primary: #059669;    /* WMSU Forest Green */
+    --primary-hover: #047857;
+    --primary-glow: rgba(5, 150, 105, 0.3);
+    --accent: #10b981;     /* Emerald accent */
+    --accent-glow: rgba(16, 185, 129, 0.3);
+
+    /* Code & Memory States */
+    --code-bg: #0b1120;
+    --line-active: rgba(5, 150, 105, 0.3);
+    --state-comparing: #f59e0b;
+    --state-swapping: #ef4444;
+    --state-sorted: #10b981;
+    --state-active: #34d399;
+  }
+
   [data-theme="default"] {
     --background: #0f172a;
     --surface: #1e293b;
@@ -15,7 +38,6 @@
     --accent: #06b6d4;
     --accent-glow: rgba(6, 182, 212, 0.25);
     
-    /* Code & Memory States */
     --code-bg: #090d16;
     --line-active: rgba(59, 130, 246, 0.2);
     --state-comparing: #f59e0b;
@@ -86,48 +108,27 @@
     --state-sorted: #50fa7b;
     --state-active: #8be9fd;
   }
-
-  [data-theme="emerald"] {
-    --background: #022c22;
-    --surface: #064e3b;
-    --surface-hover: #047857;
-    --border: #059669;
-    --text-main: #ecfdf5;
-    --text-muted: #6ee7b7;
-    --primary: #10b981;
-    --primary-hover: #059669;
-    --primary-glow: rgba(16, 185, 129, 0.3);
-    --accent: #34d399;
-    --accent-glow: rgba(52, 211, 153, 0.3);
-    
-    --code-bg: #011c15;
-    --line-active: rgba(16, 185, 129, 0.3);
-    --state-comparing: #f59e0b;
-    --state-swapping: #ef4444;
-    --state-sorted: #34d399;
-    --state-active: #6ee7b7;
-  }
 }
 
 body {
   background-color: var(--background);
   color: var(--text-main);
-  transition: background-color 0.3s ease, color 0.3s ease;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-/* Glassmorphism & Custom Card Utility */
-.glass-panel {
-  background: var(--surface);
-  backdrop-filter: blur(12px);
+/* Solid Panel (Replaced Glassmorphism) */
+.glass-panel,
+.solid-panel {
+  background-color: var(--surface);
   border: 1px solid var(--border);
 }
 
 .glow-primary {
-  box-shadow: 0 0 20px var(--primary-glow);
+  box-shadow: 0 0 12px var(--primary-glow);
 }
 
 .glow-accent {
-  box-shadow: 0 0 20px var(--accent-glow);
+  box-shadow: 0 0 12px var(--accent-glow);
 }
 
 /* Custom Scrollbar */

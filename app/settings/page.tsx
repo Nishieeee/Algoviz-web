@@ -11,15 +11,21 @@ const THEME_OPTIONS: {
   colors: { bg: string; surface: string; primary: string; accent: string };
 }[] = [
   {
+    id: 'wmsu',
+    name: 'WMSU College (Forest Green + Gray)',
+    description: 'Official college theme featuring Forest Green and Cool Slate Gray.',
+    colors: { bg: '#111827', surface: '#1f2937', primary: '#059669', accent: '#10b981' },
+  },
+  {
     id: 'default',
-    name: 'Slate Modern (Default)',
-    description: 'Balanced slate dark theme optimized for clarity.',
+    name: 'Slate Modern',
+    description: 'Balanced dark slate theme optimized for code readability.',
     colors: { bg: '#0f172a', surface: '#1e293b', primary: '#3b82f6', accent: '#06b6d4' },
   },
   {
     id: 'dark',
     name: 'Midnight Dark',
-    description: 'High contrast OLED-friendly dark palette.',
+    description: 'High contrast dark palette with indigo accents.',
     colors: { bg: '#09090b', surface: '#18181b', primary: '#6366f1', accent: '#8b5cf6' },
   },
   {
@@ -33,12 +39,6 @@ const THEME_OPTIONS: {
     name: 'Dracula Theme',
     description: 'Classic dark palette with soft pastel highlights.',
     colors: { bg: '#282a36', surface: '#343746', primary: '#ff79c6', accent: '#bd93f9' },
-  },
-  {
-    id: 'emerald',
-    name: 'Emerald Forest',
-    description: 'Lush dark green theme with mint accents.',
-    colors: { bg: '#022c22', surface: '#064e3b', primary: '#10b981', accent: '#34d399' },
   },
 ];
 
@@ -88,7 +88,7 @@ export default function SettingsPage() {
               <button
                 key={theme.id}
                 onClick={() => setTheme(theme.id)}
-                className={`p-4 rounded-xl border text-left transition-all duration-200 glass-panel flex flex-col justify-between gap-4 cursor-pointer relative overflow-hidden group ${
+                className={`p-4 rounded-xl border text-left transition-all duration-200 solid-panel flex flex-col justify-between gap-4 cursor-pointer relative overflow-hidden group ${
                   isSelected
                     ? 'border-[var(--primary)] ring-2 ring-[var(--primary)] ring-offset-2 ring-offset-[var(--background)] glow-primary'
                     : 'border-[var(--border)] hover:border-[var(--surface-hover)] hover:scale-[1.02]'
@@ -106,7 +106,7 @@ export default function SettingsPage() {
                 </div>
 
                 {/* Swatches preview */}
-                <div className="flex items-center gap-1.5 p-2 rounded-lg bg-black/20 border border-white/5">
+                <div className="flex items-center gap-1.5 p-2 rounded-lg bg-black/40 border border-white/5">
                   <div className="w-6 h-6 rounded-md shadow-inner" style={{ backgroundColor: theme.colors.bg }} />
                   <div className="w-6 h-6 rounded-md shadow-inner" style={{ backgroundColor: theme.colors.surface }} />
                   <div className="w-6 h-6 rounded-md shadow-inner" style={{ backgroundColor: theme.colors.primary }} />
@@ -119,7 +119,7 @@ export default function SettingsPage() {
       </section>
 
       {/* Playback Speed Section */}
-      <section className="p-6 rounded-2xl glass-panel border border-[var(--border)] space-y-4">
+      <section className="p-6 rounded-2xl solid-panel border border-[var(--border)] space-y-4">
         <h2 className="text-lg font-bold text-[var(--text-main)] flex items-center gap-2">
           <svg className="w-5 h-5 text-[var(--primary)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 10V3L4 14h7v7l9-11h-7z" />

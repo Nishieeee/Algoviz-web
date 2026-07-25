@@ -1,4 +1,4 @@
-export type ThemeVariant = 'default' | 'dark' | 'cyberpunk' | 'dracula' | 'emerald';
+export type ThemeVariant = 'default' | 'wmsu' | 'dark' | 'cyberpunk' | 'dracula';
 
 export interface UserSettings {
   id: string;
@@ -8,6 +8,6 @@ export interface UserSettings {
 
 export const DEFAULT_SETTINGS: UserSettings = {
   id: 'user_default',
-  activeVariant: 'default',
+  activeVariant: 'wmsu', // Default to WMSU Forest Green + Gray!
   playbackSpeed: 1.0,
 };
