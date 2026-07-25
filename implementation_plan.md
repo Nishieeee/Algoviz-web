@@ -131,3 +131,4 @@ export interface AlgorithmTopic {
 - [ ] Code line highlighting matches active visual step.
 - [ ] Play, pause, forward, and backward controls respond smoothly without frame drift.
 - [ ] `npm run build` succeeds cleanly.
+
